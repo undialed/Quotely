@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme-lock="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Quotely</title>
+  <script src="theme.js"></script>
+  <link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <header class="bar">
+    <img class="logo" src="icons/icon-128.png" alt="" width="32" height="32">
+    <span class="wordmark">Quotely</span>
+    <span class="spacer"></span>
+    <button class="skip" id="skip" type="button">Skip tour</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="clip">
+        <!-- The demo, drawn live (not a recording) so it stays sharp at any size: a browser with a news
+             article, the shortcut being pressed, Quotely's message on the page, then the class doc. -->
+        <div class="mock" id="mock" aria-hidden="true">
+          <aside class="m-side" id="m-side"></aside>
+          <div class="m-main" id="m-main">
+          <div class="m-tabs">
+            <span class="m-lights"><i></i><i></i><i></i></span>
+            <span class="m-tab"><b class="m-favicon" id="m-favicon"></b><span id="m-tab-title">Example Daily</span></span>
+          </div>
+          <div class="m-toolbar">
+            <span class="m-nav">
+              <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+              <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <span class="m-address" id="m-address">exampledaily.com/local/protected-bike-lanes</span>
+            <span class="m-icons">
+              <span class="m-quotely" id="m-quotely"><img src="icons/icon-32.png" alt=""><b class="m-badge">Hi</b></span>
+              <span class="m-ext" id="m-ext"></span>
+              <span class="m-avatar"></span>
+            </span>
+          </div>
+
+          <div class="m-view">
+            <!-- The article -->
+            <div class="pg pg-article" id="pg-article">
+              <div class="a-mast"><span>Local · Politics · Opinion</span><b>Example Daily</b><span>Subscribe</span></div>
+              <article class="a-body">
+                <div class="a-head" id="a-head">
+                  <p class="a-kicker">Local</p>
+                  <h1 class="a-title">City council approves protected bike lanes on four downtown streets</h1>
+                  <p class="a-by">By A. Reporter · December 14, 2026</p>
+                </div>
+                <div class="a-img"></div>
+                <p class="a-p">The city council voted 6 to 1 on Monday to add protected bike lanes on four downtown streets, the largest change to the street grid in a decade.</p>
+                <p class="a-p">Work is set to begin in the spring. The lanes will be separated from traffic by concrete curbs and planters, and the city expects the project to finish by the end of next year.</p>
+                <p class="a-p">Supporters said the lanes would make it safer for students and commuters to ride downtown. The one council member who voted no said businesses had not been consulted enough about lost parking.</p>
+              </article>
+            </div>
+
+            <!-- The class doc -->
+            <div class="pg pg-doc" id="pg-doc">
+              <div class="d-paper">
+                <p class="d-day">Monday, December 14</p>
+                <p class="d-sec">International</p>
+                <p class="d-item"><u>Coastal cities agree to share flood warning data</u> (Example Wire)</p>
+                <p class="d-sec">National</p>
+                <p class="d-item"><u>Senate committee advances a bill on student loan forgiveness</u> (Example Daily)</p>
+                <p class="d-sec">Local / State</p>
+                <p class="d-item"><u>State expands free lunch program to all public schools</u> (Example Daily)</p>
+                <p class="d-item d-new" id="d-new"><u>City council approves protected bike lanes on four downtown streets</u> (Example Daily)</p>
+              </div>
+            </div>
+
+            <!-- The keys being pressed -->
+            <div class="s-keys" id="s-keys"></div>
+
+            <!-- Quotely's message on the page, as it really looks -->
+            <div class="s-toast" id="s-toast"><span class="s-dot"></span><span class="s-msg" id="s-msg"></span></div>
+          </div>
+
+          </div>
+          <div class="m-menu" id="m-menu">
+            <p class="m-menu-title">Extensions</p>
+            <div class="m-row"><img src="icons/icon-32.png" alt=""><span>Quotely</span><span class="m-pin" id="m-pin"></span></div>
+          </div>
+        </div>
+
+        <div class="ring" id="ring"></div>
+      </div>
+
+      <section class="callout" id="callout" role="dialog" aria-modal="true" aria-labelledby="co-title" aria-describedby="co-body" tabindex="-1">
+        <span class="co-arrow" id="co-arrow" aria-hidden="true"></span>
+        <div class="co-inner">
+          <div class="co-head" id="co-head">
+            <p class="co-count" id="co-count"></p>
+            <h2 class="co-title" id="co-title"></h2>
+          </div>
+          <div class="co-more" id="co-more">
+            <div class="co-body" id="co-body"></div>
+            <div class="co-actions">
+              <span class="co-dots" id="co-dots" aria-hidden="true"></span>
+              <button class="btn" id="back" type="button">Back</button>
+              <button class="btn btn-primary" id="next" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="glass" id="glass" role="dialog" aria-modal="true" aria-label="Welcome to Quotely" tabindex="-1">
+    <div class="hello-wrap">
+      <h1 class="title" aria-label="Welcome to Quotely">
+        <span class="title-pre" aria-hidden="true">Welcome to</span>
+        <span class="title-word" id="title-word" aria-hidden="true">Quotely</span>
+      </h1>
+      <div class="hello-actions">
+        <button class="btn btn-primary" id="start" type="button">Get started</button>
+        <button class="skip" id="skip-welcome" type="button">Skip</button>
+      </div>
+    </div>
+    <p class="glass-foot">Save any headline to your class news chronicle with one keystroke.</p>
+  </div>
+
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

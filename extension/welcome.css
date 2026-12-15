@@ -1,0 +1,475 @@
+/* The welcome tour page. Its colors are the popup's (French Blue by default; theme.js applies the
+   saved palette and theme before this paints), so keep the tokens below in step with popup.css. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/instrument-serif-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #3e5889;
+  --canvas-image: linear-gradient(180deg, #3E5889 0px, #3E5889 96px, #EF6A45 100%);
+  --slab: #f4f1ed;
+  --slab-sunken: #ded9d3;
+  --slab-deep: #d2ccc4;
+  --ink: #1f2b45;
+  --ink-muted: #4e5a70;
+  --ink-soft: #6e7789;
+  --ink-faint: #a9aeb8;
+  --signal-alert: #ef6a45;
+  --success-text: #3f6b4e;
+  --accent: #3e5889;
+  --accent-hover: #34497a;
+  --on-accent: #f4f1ed;
+  --on-canvas: #f4f1ed;
+  --font: 'Instrument Serif', Georgia, serif;
+  --font-adjust: none;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Spring with no overshoot (Apple's default, damping 1.0, response ~0.35s) as a CSS curve. */
+  --spring: linear(0, 0.0388 4.2%, 0.1274 8.3%, 0.2367 12.5%, 0.3494 16.7%, 0.456 20.8%, 0.5519 25%, 0.6352 29.2%, 0.7058 33.3%, 0.7646 37.5%, 0.813 41.7%, 0.8522 45.8%, 0.8838 50%, 0.909 54.2%, 0.9291 58.3%, 0.9449 62.5%, 0.9573 66.7%, 0.967 70.8%, 0.9745 75%, 0.9804 79.2%, 0.985 83.3%, 0.9885 87.5%, 0.9912 91.7%, 0.9933 95.8%, 1);
+  --bar: 64px;
+  --margin: 40px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #1a2238;
+  --canvas-image: linear-gradient(180deg, #1A2238 0px, #1A2238 96px, #4A2418 100%);
+  --slab: #232836;
+  --slab-sunken: #2d3343;
+  --slab-deep: #383f51;
+  --ink: #ece8e3;
+  --ink-muted: #aeb3bf;
+  --ink-soft: #8b91a0;
+  --ink-faint: #5a6070;
+  --signal-alert: #f28b6c;
+  --success-text: #a6d3b3;
+  --accent: #ef6a45;
+  --accent-hover: #f28b6c;
+  --on-accent: #161c2b;
+  --on-canvas: #ece8e3;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { height: 100%; background-color: var(--canvas); }
+body {
+  margin: 0; min-height: 100%; overflow: hidden;
+  background-color: var(--canvas); background-image: var(--canvas-image); background-attachment: fixed;
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--font); font-size-adjust: var(--font-adjust);
+  -webkit-font-smoothing: antialiased;
+}
+svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Top bar: the name on the left, Skip on the right. */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--bar);
+  display: flex; align-items: center; gap: 12px; padding: 0 var(--margin); color: var(--on-canvas);
+}
+.logo { display: block; width: 32px; height: 32px; }
+/* Helvetica can't be bundled (license), so the name uses the computer's own copy. */
+/* The name, as on the welcome screen: Instrument Serif in ivory with a faint glow. */
+.wordmark {
+  font-family: var(--font); font-weight: 400; font-size: 1.75rem; line-height: 1; letter-spacing: 0.005em; white-space: nowrap;
+  color: #fbf6ee; text-shadow: 0 0 0.02em rgb(255 255 255 / 0.4), 0 0 0.08em rgb(255 255 255 / 0.2), 0 0 0.35em rgb(255 245 230 / 0.35), 0 0 0.8em rgb(255 240 225 / 0);
+  transition: text-shadow 450ms var(--ease);
+}
+/* Under the pointer the name lights up, like the welcome title. */
+.wordmark:hover {
+  text-shadow: 0 0 0.02em rgb(255 255 255 / 1), 0 0 0.08em rgb(255 255 255 / 0.85), 0 0 0.22em rgb(255 250 240 / 0.7), 0 0 0.6em rgb(255 240 225 / 0.55);
+}
+.spacer { flex: 1; }
+.skip {
+  min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: inherit; cursor: pointer; opacity: 0.85;
+  font: 400 1.0625rem/1 var(--font); font-size-adjust: var(--font-adjust);
+  transition: background-color 200ms var(--ease), opacity 200ms var(--ease);
+}
+.skip:hover { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+.bar .skip:focus-visible { outline-color: var(--on-canvas); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-pill);
+  background: var(--slab-sunken); color: var(--ink); cursor: pointer;
+  font: 400 1.0625rem var(--font); font-size-adjust: var(--font-adjust);
+  transition: background-color 200ms var(--ease), scale 100ms var(--ease);
+}
+.btn:hover { background: var(--slab-deep); }
+.btn:active { scale: 0.97; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+
+/* The stage: the demo in the middle of the window, as large as fits with a margin all round. */
+.stage {
+  position: fixed; inset: var(--bar) 0 0 0; display: grid; place-items: center;
+  padding: 0 var(--margin) var(--margin);
+}
+.frame {
+  position: relative;
+  width: min(calc(100vw - 2 * var(--margin)), calc((100vh - var(--bar) - var(--margin)) * 1.6), 1500px);
+  aspect-ratio: 16 / 10;
+  container-type: inline-size;
+  /* Hidden behind the welcome, which shows only the gradient; on Get started the demo fades in
+     from a little back and settles forward into place. */
+  scale: 0.965; opacity: 0;
+  transition: scale 900ms var(--spring), opacity 500ms var(--ease);
+}
+body.staged .frame { scale: 1; opacity: 1; }
+body:not(.staged) .bar { opacity: 0; }
+.bar { transition: opacity 500ms var(--ease) 120ms; }
+.frame::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgb(8 12 24 / 0.32), 0 0 0 1px rgb(255 255 255 / 0.10);
+}
+/* clip-path as well as overflow, so every corner stays round, the highlight's dimming included. */
+.clip {
+  position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-lg);
+  clip-path: inset(0 round var(--radius-lg)); isolation: isolate;
+  background: #fff;
+}
+
+/* The highlight: a clear ring whose enormous shadow dims the rest of the frame. It glides on the
+   spring from one thing to the next. While a scene plays the dimming is light, so the whole moment
+   reads; once the box unfolds it deepens, to put the eye on the explanation. */
+@property --dim { syntax: '<number>'; inherits: false; initial-value: 0.5; }
+.ring {
+  --dim: 0.5;
+  position: absolute; pointer-events: none; border-radius: 14px; opacity: 0;
+  box-shadow: 0 0 0 200vmax rgb(8 12 24 / var(--dim)), 0 0 0 3px var(--signal-alert);
+  transition: top 600ms var(--spring), left 600ms var(--spring), width 600ms var(--spring), height 600ms var(--spring),
+    border-radius 600ms var(--spring), opacity 420ms var(--ease), --dim 500ms var(--ease);
+}
+.ring.on { opacity: 1; }
+.ring.playing { --dim: 0.26; }
+
+/* The step box: what's happening at this moment, and a button to go on. It stays on screen from
+   step to step and glides to each new place; it never blinks out and back. */
+.callout {
+  position: absolute; z-index: 2; width: clamp(320px, 34cqw, 500px);
+  padding: clamp(18px, 1.8cqw, 26px) clamp(20px, 2cqw, 28px) clamp(16px, 1.6cqw, 22px); border-radius: var(--radius-lg);
+  background: var(--slab); color: var(--ink);
+  box-shadow: 0 18px 50px rgb(8 12 24 / 0.35);
+  /* It first grows out of its pointer, so it reads as coming from the highlight. */
+  transform-origin: var(--arrow-x, 50%) 0;
+  opacity: 0; scale: 0.9; filter: blur(6px); visibility: hidden;
+  transition: top 600ms var(--spring), left 600ms var(--spring), opacity 220ms var(--ease),
+    scale 560ms var(--spring), filter 320ms var(--ease), visibility 0s 220ms;
+}
+.callout.above { transform-origin: var(--arrow-x, 50%) 100%; }
+.callout.on {
+  opacity: 1; scale: 1; filter: blur(0); visibility: visible;
+  transition: top 600ms var(--spring), left 600ms var(--spring), opacity 260ms var(--ease),
+    scale 560ms var(--spring), filter 360ms var(--ease), visibility 0s;
+}
+.callout.fresh, .callout.fresh .co-arrow, .callout.fresh .co-inner { transition: none; }
+.callout:focus { outline: none; }
+/* A small pointer from the box to the highlight. */
+.co-arrow {
+  position: absolute; left: var(--arrow-x, 50%); width: 16px; height: 16px; margin-left: -8px;
+  background: var(--slab); rotate: 45deg; border-radius: 3px 0 0 0; top: -7px;
+  transition: left 600ms var(--spring), opacity 200ms var(--ease);
+}
+.callout.above .co-arrow { top: auto; bottom: -7px; border-radius: 0 0 3px 0; }
+.callout.side .co-arrow { opacity: 0; }
+/* The box's height eases on the same spring as its place (welcome.js sets both), so it folds and
+   unfolds instead of snapping. clip, with a margin, keeps the buttons' focus rings visible. */
+.co-inner { overflow: clip; overflow-clip-margin: 6px; transition: height 600ms var(--spring); }
+.co-more { transition: opacity 300ms var(--ease) 140ms; }
+.callout.collapsed .co-more { opacity: 0; pointer-events: none; transition: opacity 120ms var(--ease); }
+.co-count { margin: 0 0 4px; font-size: 0.9375rem; color: var(--ink-muted); }
+.co-title { margin: 0; font-size: clamp(1.75rem, 2.3cqw, 2.25rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; }
+.co-title.done::before { content: '✓ '; color: var(--success-text); }
+.co-body { padding-top: 8px; font-size: clamp(1.0625rem, 1.35cqw, 1.3rem); line-height: 1.45; }
+.co-body p { margin: 0; }
+.co-body p + p { margin-top: 6px; }
+.co-actions { display: flex; align-items: center; gap: 8px; padding-top: 16px; }
+.co-dots { display: flex; gap: 6px; margin-right: auto; }
+.co-dots i { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: width 420ms var(--spring), background-color 200ms var(--ease); }
+.co-dots i.on { width: 18px; background: var(--accent); }
+
+/* Shortcuts in the step box, as small keycaps. */
+.co-keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin-top: 10px; }
+.co-keys .name { color: var(--ink-muted); }
+.co-keys .name.here { color: var(--ink); }
+.caps { display: flex; gap: 4px; }
+.cap {
+  min-width: 28px; height: 28px; padding: 0 7px; display: grid; place-items: center;
+  border-radius: 7px; background: linear-gradient(#fff, #f1eee9); color: #1f2b45;
+  box-shadow: 0 1px 0 #fff inset, 0 2px 0 #c9c3ba, 0 3px 6px rgb(0 0 0 / 0.12);
+  font: 400 0.9375rem/1 var(--font);
+}
+.here .cap, .caps.here .cap { background: linear-gradient(#fff3ee, #fde2d8); }
+
+/* A plain browser window, drawn with em units so it scales with the frame. */
+.mock {
+  position: absolute; inset: 0; font-size: 1.32cqw; color: #1f2329;
+  background: #fff; display: flex;
+}
+.m-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: #fff; }
+.m-side { display: none; }
+.mock svg { width: 1.45em; height: 1.45em; stroke-width: 1.9; }
+.m-tabs { display: flex; align-items: flex-end; gap: 1.4em; height: 3.1em; padding: 0 1.2em; background: #e3e0da; }
+.m-lights { display: flex; gap: 0.5em; align-self: center; }
+.m-lights i { width: 0.85em; height: 0.85em; border-radius: 50%; background: #ec6a5e; }
+.m-lights i:nth-child(2) { background: #f4bf4f; }
+.m-lights i:nth-child(3) { background: #61c554; }
+.m-tab {
+  display: flex; align-items: center; gap: 0.6em; height: 2.3em; padding: 0 1.2em; min-width: 14em;
+  border-radius: 0.7em 0.7em 0 0; background: #f6f4f0;
+  font: 400 0.95em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+.m-favicon { width: 1em; height: 1em; border-radius: 0.25em; background: #1f2329; transition: background-color 300ms var(--ease); }
+.mock.doc .m-favicon { background: #4f7fd6; }
+.m-toolbar { display: flex; align-items: center; gap: 1em; height: 3.6em; padding: 0 1.1em; background: #f6f4f0; border-bottom: 1px solid #e3e0da; }
+.m-nav { display: flex; gap: 0.7em; color: #6b6f76; }
+.m-address {
+  flex: 1; display: flex; align-items: center; height: 2.3em; padding: 0 1.1em; border-radius: 1.15em;
+  background: #e9e6e1; color: #4a4f57; font: 400 0.95em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  white-space: nowrap; overflow: hidden;
+}
+.m-icons { display: flex; align-items: center; gap: 0.75em; color: #4a4f57; }
+.m-quotely, .m-ext { position: relative; display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 0.6em; }
+.m-quotely img { width: 1.5em; height: 1.5em; border-radius: 0.35em; }
+/* Not pinned, Quotely's icon isn't in the toolbar; pinning slides it in. */
+.m-quotely { width: 0; opacity: 0; scale: 0.6; margin-right: -0.75em; transition: width 560ms var(--spring), margin 560ms var(--spring), opacity 300ms var(--ease), scale 560ms var(--spring); }
+.mock.pinned .m-quotely { width: 2.2em; opacity: 1; scale: 1; margin-right: 0; }
+.m-badge {
+  position: absolute; right: -0.45em; bottom: -0.3em; padding: 0.12em 0.32em; border-radius: 0.45em;
+  background: #ef6a45; color: #fff; font: 600 0.72em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  opacity: 0; scale: 0.5; transition: opacity 240ms var(--ease), scale 480ms var(--spring);
+}
+.mock.hi .m-badge { opacity: 1; scale: 1; }
+.m-avatar { width: 1.8em; height: 1.8em; border-radius: 50%; background: linear-gradient(135deg, #c6cbd6, #9aa3b4); }
+/* The page under the toolbar. The article and the class doc cross-fade in it. */
+.m-view { position: relative; flex: 1; overflow: hidden; }
+.pg { position: absolute; inset: 0; transition: opacity 520ms var(--ease), translate 720ms var(--spring); }
+.pg-doc { opacity: 0; translate: 0 1.2em; }
+.mock.doc .pg-article { opacity: 0; translate: 0 -0.8em; }
+.mock.doc .pg-doc { opacity: 1; translate: 0 0; }
+
+/* A news article, like the one in the demo recording, set in the site's own fonts. */
+.pg-article { color: #1b1b1b; }
+.a-mast {
+  display: flex; align-items: center; justify-content: space-between; height: 3.4em; padding: 0 2.2em;
+  border-bottom: 1px solid #e7e5e1; color: #5b5f66; font: 600 0.82em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+.a-mast b { color: #111; font: 700 1.9em/1 Georgia, 'Times New Roman', serif; letter-spacing: 0.005em; }
+.a-body { width: 44em; margin: 0 auto; padding-top: 2em; }
+.a-head { padding: 0.2em 0; }
+.a-kicker { margin: 0; color: #b4462b; font: 600 0.78em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; }
+.a-title { margin: 0.45em 0 0; font: 700 2.55em/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -0.012em; text-wrap: balance; }
+.a-by { margin: 0.85em 0 0; color: #666a70; font: 400 0.86em/1.3 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+.a-img { height: 9.5em; margin: 1.5em 0 1.4em; border-radius: 0.35em; background: linear-gradient(135deg, #c9d3e6, #e9d6cb); }
+.a-p { margin: 0 0 0.8em; font: 400 1.08em/1.62 Georgia, 'Times New Roman', serif; color: #2a2a2a; }
+/* The page carries on below the window, fading out instead of being cut off. */
+.pg-article::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5em; background: linear-gradient(transparent, #fff); }
+
+/* The class doc: a page of a document on a grey desk, like Google Docs. */
+.pg-doc { background: #eef0f3; padding: 1.8em 0 0; }
+.d-paper {
+  width: 40em; margin: 0 auto; min-height: 100%; padding: 2.4em 3.2em;
+  background: #fff; box-shadow: 0 0.06em 0.25em rgb(0 0 0 / 0.14);
+  color: #202124; font: 400 1em/1.5 Arial, Helvetica, sans-serif;
+}
+.d-day { margin: 0 0 0.9em; font-size: 1.22em; font-weight: 700; }
+.d-sec { margin: 1.15em 0 0.3em; font-weight: 700; }
+.d-item { margin: 0 0 0.45em; padding: 0.1em 0.3em; margin-left: -0.3em; border-radius: 0.2em; }
+.d-item u { color: #1155cc; text-underline-offset: 0.12em; }
+/* The new line arrives with a soft highlight, as in the doc. */
+.d-new { opacity: 0; translate: 0 -0.3em; transition: opacity 400ms var(--ease), translate 600ms var(--spring), background-color 1200ms var(--ease); }
+.mock.doc-added .d-new { opacity: 1; translate: 0 0; background: #fde7a6; }
+
+/* The keys being pressed, over the page. */
+.s-keys {
+  position: absolute; left: 0; right: 0; top: 4.8em; width: max-content; margin: 0 auto; display: flex; align-items: center; gap: 0.7em;
+  padding: 0.85em 1.25em; border-radius: 1.2em; background: rgb(31 43 69 / 0.94); color: #f4f1ed;
+  box-shadow: 0 0.7em 2em rgb(0 0 0 / 0.25);
+  font: 500 1.05em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  opacity: 0; translate: 0 -0.6em; scale: 0.97;
+  transition: opacity 260ms var(--ease), translate 520ms var(--spring), scale 520ms var(--spring);
+}
+.mock.keys .s-keys { opacity: 1; translate: 0 0; scale: 1; }
+.s-key {
+  min-width: 3.1em; height: 3.1em; padding: 0 0.7em; display: grid; place-items: center;
+  border-radius: 0.65em; background: #f4f1ed; color: #1f2b45; box-shadow: 0 0.2em 0 #9aa3b5;
+  font-size: 1.1em; transition: translate 90ms var(--ease), box-shadow 90ms var(--ease), background-color 120ms var(--ease);
+}
+.s-key span { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.s-key small { margin-top: 0.3em; font-size: 0.5em; font-weight: 600; color: #4e5a70; letter-spacing: 0.02em; }
+.s-key.down { translate: 0 0.2em; box-shadow: 0 0 0 #9aa3b5; background: #f7b9a6; }
+.s-plus { opacity: 0.7; }
+.s-to { margin-left: 0.3em; white-space: nowrap; opacity: 0.92; }
+
+/* Quotely's message on the page: the real one's size, colors and font, at the bottom of the page. */
+.s-toast {
+  position: absolute; left: 0; right: 0; bottom: 1.6em; width: max-content; margin: 0 auto; display: flex; align-items: center; gap: 0.65em;
+  max-width: calc(100% - 4em); padding: 0.75em 1.5em; border-radius: 999px;
+  background: #1f2b45; color: #f4f1ed; box-shadow: 0 0.5em 1.5em rgb(17 17 17 / 0.12);
+  font: 400 1.1em/1.4 var(--font); white-space: nowrap;
+  opacity: 0; translate: 0 0.5em;
+  transition: opacity 220ms var(--ease), translate 320ms var(--spring);
+}
+.mock.toast .s-toast { opacity: 1; translate: 0 0; }
+.s-msg { overflow: hidden; text-overflow: ellipsis; }
+.s-dot { flex: none; position: relative; width: 0.45em; height: 0.45em; border-radius: 50%; background: #ef6a45; transition: background-color 200ms var(--ease); }
+.s-toast.busy .s-dot::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid #ef6a45;
+  animation: sonar 2.2s cubic-bezier(0.1, 0.5, 0.3, 1) infinite;
+}
+.s-toast.done .s-dot { background: #7fa38a; }
+@keyframes sonar { 0% { transform: scale(1); opacity: 0.9; } 80%, 100% { transform: scale(3.4); opacity: 0; } }
+
+/* The Extensions menu, open under its button. */
+.m-menu {
+  /* welcome.js puts it under the Extensions button and grows it from there. */
+  position: absolute; top: 6.4em; left: 1em; width: 19em; padding: 0.9em; border-radius: 0.9em;
+  background: #fff; box-shadow: 0 0.8em 2.4em rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.06);
+  font: 400 1em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  opacity: 0; translate: 0 -0.6em; scale: 0.98; transform-origin: top right;
+  transition: opacity 240ms var(--ease), translate 480ms var(--spring), scale 480ms var(--spring);
+}
+.mock.menu .m-menu { opacity: 1; translate: 0 0; scale: 1; }
+.m-menu-title { margin: 0 0 0.8em; color: #6b6f76; font-size: 0.9em; }
+.m-row { display: flex; align-items: center; gap: 0.7em; padding: 0.55em 0.5em; border-radius: 0.6em; background: #f3f1ee; }
+.m-row img { width: 1.5em; height: 1.5em; border-radius: 0.35em; }
+.m-row span:first-of-type { flex: 1; }
+.m-pin { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 0.5em; color: #4a4f57; }
+.mock.pinned .m-pin { color: #3e5889; }
+.mock.pinned .m-pin svg { fill: currentColor; }
+
+/* A sidebar browser (Ardia, Arc): no toolbar; the lights, arrows, address field and extension icons
+   are at the top of a sidebar on the left, the tabs listed under them, and the page sits beside it
+   on a raised sheet. */
+.mock.sidebar { background: linear-gradient(180deg, #eadfd4, #e2d2c3); }
+.mock.sidebar .m-side { display: flex; flex-direction: column; gap: 0.9em; width: 17em; flex: none; padding: 0.9em 0.75em; }
+.mock.sidebar .m-tabs, .mock.sidebar .m-toolbar { display: none; }
+.mock.sidebar .m-main { margin: 0.55em 0.55em 0.55em 0; border-radius: 0.8em; overflow: hidden; box-shadow: 0 0.1em 0.5em rgb(60 40 20 / 0.14); }
+.sb-top { display: flex; align-items: center; justify-content: space-between; height: 1.8em; padding: 0 0.2em; }
+.sb-top .m-nav { gap: 0.5em; color: #7a6f66; }
+.sb-top .m-nav svg { width: 1.25em; height: 1.25em; }
+.sb-address { display: flex; align-items: center; gap: 0.3em; height: 2.4em; padding: 0 0.3em 0 0.8em; border-radius: 0.65em; background: rgb(255 255 255 / 0.55); }
+.sb-address .m-address { flex: 1; min-width: 0; height: auto; padding: 0; background: none; font-size: 0.88em; text-overflow: ellipsis; }
+.sb-address .m-icons { gap: 0.2em; }
+.sb-address .m-ext { width: 1.9em; height: 1.9em; }
+.sb-address .m-quotely { height: 1.9em; }
+.mock.sidebar.pinned .sb-address .m-quotely { width: 1.9em; }
+.sb-address .m-quotely img { width: 1.3em; height: 1.3em; }
+.sb-address .m-ext svg { width: 1.2em; height: 1.2em; }
+.sb-address .m-quotely { margin-right: -0.2em; }
+.mock.sidebar.pinned .sb-address .m-quotely { margin-right: 0; }
+.sb-address .m-avatar { display: none; }
+.sb-tabs { display: flex; flex-direction: column; gap: 0.2em; margin-top: 0.3em; }
+.sb-tab { display: flex; align-items: center; gap: 0.6em; height: 2.3em; padding: 0 0.7em; border-radius: 0.6em; color: #5b524a; font: 400 0.92em/1 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+.sb-tab > b { width: 1em; height: 1em; border-radius: 0.25em; background: #b9aca0; }
+.sb-tab.on { background: rgb(255 255 255 / 0.75); color: #1f2329; box-shadow: 0 0.05em 0.2em rgb(60 40 20 / 0.1); }
+.sb-tab.on span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Welcome: frosted glass over everything, "hello" written in the middle. */
+.glass {
+  position: fixed; inset: 0; z-index: 5; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--slab) 10%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5);
+  opacity: 0;
+  transition: opacity 500ms var(--ease), backdrop-filter 600ms var(--ease), background-color 600ms var(--ease);
+}
+.glass:focus { outline: none; }
+/* A fine film grain over the gradient, as in print; it also hides banding in the gradient. */
+.glass::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.glass.in { opacity: 1; }
+.glass.leaving { pointer-events: none; opacity: 0; background-color: transparent; -webkit-backdrop-filter: blur(0) saturate(1); backdrop-filter: blur(0) saturate(1); }
+.hello-wrap { display: flex; flex-direction: column; align-items: center; transition: opacity 260ms var(--ease), translate 520ms var(--spring), scale 520ms var(--spring); }
+.glass.leaving .hello-wrap { opacity: 0; translate: 0 -16px; scale: 0.96; }
+/* The title: a small serif "Welcome to" over a large glowing "Quotely". */
+.title { margin: 0; display: flex; flex-direction: column; align-items: center; font-weight: 400; }
+.title-pre {
+  font-size: 1.625rem; font-style: italic; line-height: 1; color: #fbf6ee;
+  text-shadow: 0 0 0.12em rgb(255 255 255 / 0.6), 0 0 0.5em rgb(255 245 230 / 0.35);
+  opacity: 0; translate: 0 8px;
+  transition: opacity 600ms var(--ease) 150ms, translate 800ms var(--spring) 150ms;
+}
+.title-word {
+  position: relative; display: block; margin-top: 2px;
+  font-family: var(--font); font-weight: 400;
+  font-size: clamp(7rem, 13vw, 12rem); line-height: 0.92;
+  --ivory: #fbf6ee;
+  letter-spacing: 0.06em;
+  transition: letter-spacing 1400ms var(--spring) 350ms;
+}
+/* Each letter rises out of a soft blur, then lights up: ivory with a white bloom, like neon on the gradient. */
+.tl {
+  display: inline-block; color: var(--ivory);
+  opacity: 0; translate: 0 0.22em; filter: blur(14px);
+  text-shadow: 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent, 0 0 0 transparent;
+  transition: opacity 500ms var(--ease), translate 800ms var(--spring), filter 700ms var(--ease),
+    text-shadow 1400ms var(--ease);
+  transition-delay: calc(450ms + var(--n) * 60ms), calc(450ms + var(--n) * 60ms), calc(450ms + var(--n) * 60ms),
+    calc(900ms + var(--n) * 60ms);
+}
+.glass.in .title-pre { opacity: 1; translate: 0 0; }
+.glass.in .title-word { letter-spacing: 0; }
+.glass.in .tl {
+  opacity: 1; translate: 0 0; filter: blur(0);
+  text-shadow: 0 0 0.02em rgb(255 255 255 / 0.9), 0 0 0.08em rgb(255 255 255 / 0.75),
+    0 0 0.22em rgb(255 250 240 / 0.55), 0 0 0.6em rgb(255 240 225 / 0.35);
+}
+
+/* Free composition: an editorial layout. The title sits left of centre with "Welcome to" tucked
+   onto the shoulder of the Q; the buttons move to the lower right, a short line to the lower left. */
+.glass-foot { display: none; }
+.glass.free .hello-wrap { position: absolute; inset: 0; display: block; }
+.glass.free .title { position: absolute; left: 10vw; top: 47%; translate: 0 -50%; align-items: flex-start; }
+.glass.free .title-pre { position: relative; z-index: 1; margin-left: 2.6em; font-size: 2rem; }
+.glass.free .title-word { margin-top: -0.06em; font-size: clamp(8rem, 17vw, 15.5rem); }
+.glass.free .hello-actions { position: absolute; right: 8vw; bottom: 9vh; margin: 0; flex-direction: row-reverse; gap: 22px; }
+.glass.free .glass-foot {
+  display: block; position: absolute; left: 10vw; bottom: 9vh; margin: 0; max-width: 22em;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.9375rem; line-height: 1.4; color: var(--ink-muted);
+  opacity: 0; transition: opacity 700ms var(--ease) calc(var(--after-hello, 0ms) + 240ms);
+}
+.glass.free.in .glass-foot { opacity: 1; }
+.glass.free.leaving .glass-foot { opacity: 0; transition-delay: 0ms; }
+
+/* The buttons arrive as the title lands. */
+.hello-actions {
+  opacity: 0; translate: 0 6px;
+  transition: opacity 500ms var(--ease) var(--after-hello, 0ms), translate 600ms var(--spring) var(--after-hello, 0ms);
+}
+.glass.in .hello-actions { opacity: 1; translate: 0 0; }
+.hello-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 44px; }
+.hello-actions .btn { min-height: 48px; padding: 0 30px; }
+.hello-actions .skip { color: #fbf6ee; text-shadow: 0 0 0.5em rgb(255 245 230 / 0.4); }
+
+/* Leaving: everything fades together before the window closes. */
+body.out .frame { scale: 0.97; opacity: 0; transition: scale 520ms var(--spring), opacity 380ms var(--ease); }
+body.out .bar { opacity: 0; transition: opacity 380ms var(--ease); }
+
+@media (max-width: 900px), (max-height: 620px) {
+  :root { --margin: 20px; --bar: 56px; }
+  .callout { width: clamp(260px, 44cqw, 380px); padding: 16px 18px 14px; }
+  .co-title { font-size: 1.5rem; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--slab); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Reduced motion: nothing travels or zooms; things cross-fade in place instead. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, visibility, background-color, color, --dim !important;
+    transition-duration: 200ms !important; transition-delay: 0s !important;
+  }
+  .frame, body.out .frame, .callout, .hello-wrap, .glass.leaving .hello-wrap,
+  .title-pre, .tl { scale: none !important; translate: none !important; filter: none !important; }
+  .title-word { letter-spacing: 0; }
+}

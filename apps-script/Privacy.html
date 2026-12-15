@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>Quotely: privacy policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <!-- Generated from store/privacy-policy.md. Edit that file, then regenerate this one. -->
+  <style>
+    body { margin: 0; min-height: 100vh; background: #3E5889 linear-gradient(180deg, #3E5889 0px, #3E5889 96px, #EF6A45 100%) fixed; color: #1F2B45;
+      font: 400 1.125rem/1.55 'Instrument Serif', Georgia, serif; }
+    main { max-width: 44rem; margin: 48px auto; padding: 32px 40px; background: #F4F1ED; border-radius: 22px; }
+    h1 { font-weight: 500; font-size: 2rem; line-height: 1.15; margin: 0 0 8px; }
+    h2 { font-weight: 500; font-size: 1.375rem; margin: 32px 0 8px; }
+    p, li { margin: 0 0 12px; }
+    ul, ol { padding-left: 1.25rem; margin: 0 0 12px; }
+    em { color: #4E5A70; font-style: normal; }
+    @media (max-width: 600px) { main { margin: 16px; padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+      <h1>Quotely: privacy policy</h1>
+      <p><em>Last updated: December 13, 2026</em></p>
+      <p>Quotely is a Chrome extension for one class's shared news chronicle, a Google Doc where students post the articles they read. This policy covers what the extension handles and where that information goes.</p>
+      <h2>What the extension reads, and when</h2>
+      <p>The extension reads a web page only when you ask it to: when you press one of its shortcuts. Unless you set your own shortcuts (see below), it never runs on pages you visit.</p>
+      <p>When you do, it reads from that one page:</p>
+      <ul>
+      <li>the page's address (URL)</li>
+      <li>the page's title and site name</li>
+      <li>up to 20,000 characters of the article's text</li>
+      </ul>
+      <p><strong>Link previews (optional).</strong> Some browsers open a link in a preview on top of the page. If you turn on <strong>Link previews</strong> in the extension's settings, Chrome asks you to let the extension read websites. With it on, when you press a shortcut or open the extension's window on a Google page or a search page, the extension checks the tabs opened from that page for a preview that is on screen, and reads the article in it the same way. It reads nothing else with this permission, and you can turn it off in settings at any time.</p>
+      <p><strong>Your own shortcuts (optional).</strong> If you set your own shortcuts with the pencils in the extension's window, the extension needs the same permission to hear them, because Chrome only lets extensions change their shortcuts on its own settings page. It then runs a small listener on the websites you open. The listener looks only at key presses held with Ctrl, Alt/Option or Command and compares them with your shortcuts. It reads nothing from the page and sends nothing until you press one of your shortcuts; then the article is read and added as above. Turning Link previews off removes the permission, stops the listener and puts Chrome's shortcuts back.</p>
+      <h2>Where that information goes</h2>
+      <ol>
+      <li><strong>The class's web app.</strong> The extension sends the address, title, site name and article text to the class's Google Apps Script web app. The class organizer set up the web app and runs it from their own Google account.</li>
+      <li><strong>The chronicle Google Doc.</strong> The web app writes the headline, the link and the source name into the class's chronicle doc, which the class shares.</li>
+      <li><strong>Anthropic's Claude API.</strong> The web app sends the headline, source, link and article text to Anthropic's Claude API, which writes a two-sentence summary. Anthropic handles that request under its own commercial terms and privacy policy.</li>
+      <li><strong>A summaries spreadsheet.</strong> The web app saves the article's address, headline and summary in a Google Sheet owned by the class organizer, so the class website can show them. <strong>The article text is not saved.</strong></li>
+      </ol>
+      <p>The extension doesn't send your name, email address, Google account or browsing history anywhere. The doc records which articles were added, but not who added them.</p>
+      <h2>What is stored in your browser</h2>
+      <ul>
+      <li><strong>Settings:</strong> the web app link, the class code, your color choice and whether you have seen the welcome tour, kept in Chrome's synced extension storage.</li>
+      <li><strong>Your own shortcuts:</strong> the keys you chose for each section, saved in Chrome's sync storage like your other settings.</li>
+      <li><strong>Recent tab numbers:</strong> while Chrome is open, the ID numbers of your last 20 tabs (not their addresses), so a shortcut can find a link preview. Chrome clears them when it closes.</li>
+      </ul>
+      <p>Removing the extension deletes all of it.</p>
+      <h2>What is not done</h2>
+      <ul>
+      <li>No analytics, tracking, ads or cookies set by the extension.</li>
+      <li>No selling or sharing of data with anyone except the services listed above, and only so the extension can do its job.</li>
+      <li>No remote code. All of the extension's code ships inside the extension.</li>
+      </ul>
+      <h2>Contact</h2>
+      <p>Questions about this policy or the chronicle: contact the class organizer who shared the extension with you.</p>
+  </main>
+</body>
+</html>

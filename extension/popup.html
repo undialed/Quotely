@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotely</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="bar">
+    <img class="logo" src="icons/icon-128.png" alt="" width="32" height="32">
+    <span class="wordmark">Quotely</span>
+    <span class="spacer"></span>
+    <button class="theme-switch" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span class="ts-track" aria-hidden="true">
+        <svg class="ts-hint ts-hint-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="ts-hint ts-hint-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="ts-knob">
+          <svg class="ts-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ts-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+      </span>
+    </button>
+    <button class="icon-btn" id="open-settings" type="button" aria-label="Settings">
+      <svg class="sliders" viewBox="0 0 24 24" aria-hidden="true"><path class="s1"/><path class="s2"/><path class="s3"/></svg>
+    </button>
+  </header>
+
+  <main id="view-main" hidden>
+    <section class="card glass" aria-labelledby="howto-heading">
+      <h1 class="title" id="howto-heading">How to use</h1>
+      <div class="fold demo-fold" id="demo-fold"><div class="fold-inner">
+      <div class="demo-wrap">
+      <video class="demo" id="demo" src="media/demo.webm" width="396" height="248" muted loop playsinline preload="auto"
+        aria-label="Demo: a news article is open, a shortcut is pressed, and its headline appears as a link in the class doc"></video>
+      </div>
+      </div></div>
+      <ol class="steps">
+        <li>
+          <span class="step-n" aria-hidden="true">1</span>
+          <div>
+            <p class="heading">Open a news article</p>
+            <p class="meta">In its own tab, or in a link preview.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">2</span>
+          <div class="grow">
+            <p class="heading">Press the shortcut for its section</p>
+            <ul class="keys" id="shortcuts" aria-label="Shortcuts"></ul>
+            <div class="fold key-panel" id="key-panel" inert><div class="fold-inner"><div>
+              <ul class="key-rows" id="key-rows" aria-label="Change shortcuts"></ul>
+              <p class="meta key-note" id="key-note" role="status">Click a pencil, then press the new keys.</p>
+            </div></div></div>
+            <button class="mini-btn" id="change-keys" type="button" aria-expanded="false" aria-controls="key-panel">Change shortcuts</button>
+          </div>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">3</span>
+          <div>
+            <p class="heading">It goes into the class doc</p>
+            <p class="meta">As a link under today’s date.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <main id="view-setup" hidden>
+    <section class="card glass" aria-labelledby="connect-heading">
+      <h1 class="title" id="connect-heading">Connect</h1>
+      <label class="label" for="web-app-url">Web app link</label>
+      <input class="input" id="web-app-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false" aria-describedby="web-app-url-hint">
+      <p class="meta hint" id="web-app-url-hint">Where Quotely sends each article. It ends in /exec; ask whoever set up the class doc.</p>
+      <label class="label" for="class-code">Class code</label>
+      <input class="input" id="class-code" autocomplete="off" spellcheck="false" aria-describedby="class-code-hint">
+      <p class="meta hint" id="class-code-hint">A code from the class setup. It keeps outsiders from adding to the doc.</p>
+      <button class="btn btn-primary wide" id="save" type="button">Save and test</button>
+      <p class="status" id="setup-status" role="status" hidden></p>
+    </section>
+
+    <section class="card glass" aria-labelledby="palette-heading">
+      <h2 class="title" id="palette-heading">Colors</h2>
+      <p class="meta section-hint">Colors for this popup and the message that appears on the page.</p>
+      <div class="tiles" id="palettes" role="radiogroup" aria-label="Color palette"></div>
+    </section>
+
+    <section class="card glass" aria-labelledby="previews-heading">
+      <div class="switch-row">
+        <h2 class="title" id="previews-heading">Link previews</h2>
+        <button class="switch" id="previews" type="button" role="switch" aria-checked="false" aria-labelledby="previews-heading" aria-describedby="previews-desc"><span class="knob"></span></button>
+      </div>
+      <p class="meta" id="previews-desc">Lets shortcuts work in Ardia and Arc link previews, and with your own keys. Quotely reads a page only when you press a shortcut.</p>
+      <p class="status" id="previews-status" role="status" hidden></p>
+    </section>
+
+    <button class="btn wide" id="back" type="button" hidden>Back</button>
+    <button class="mini-btn" id="replay-tour" type="button">Take the welcome tour again</button>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

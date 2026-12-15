@@ -1,0 +1,454 @@
+/* Instrument Serif (SIL Open Font License, see fonts/OFL-instrument-serif.txt), bundled so the popup
+   makes no outside requests. It has one weight; Chrome draws the bold (600) from it. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/instrument-serif-latin.woff2') format('woff2');
+}
+
+/* Soft brutalism tokens. French Blue is the default; popup.js swaps palettes at runtime. */
+:root {
+  color-scheme: light;
+  --canvas: #3e5889;
+  --canvas-image: linear-gradient(180deg, #3E5889 0px, #3E5889 96px, #EF6A45 100%);
+  --slab: #f4f1ed;
+  --slab-sunken: #ded9d3;
+  --slab-deep: #d2ccc4;
+  --ink: #1f2b45;
+  --ink-hover: #2e3d5e;
+  --ink-muted: #4e5a70;
+  --ink-soft: #6e7789;
+  --ink-faint: #a9aeb8;
+  --on-ink: #f4f1ed;
+  --highlight: #f7b9a6;
+  --signal-alert: #ef6a45;
+  --signal-success: #7fa38a;
+  --danger-text: #a93e22;
+  --danger-wash: #fbe1d8;
+  --success-text: #3f6b4e;
+  --accent: #3e5889;
+  --accent-hover: #34497a;
+  --on-accent: #f4f1ed;
+  --on-canvas: #f4f1ed;
+  --on-canvas-muted: #e6e1da;
+  --shadow-float: 0 8px 24px rgb(17 17 17 / 0.06);
+  --font: 'Instrument Serif', Georgia, serif;
+  /* Re-declared after every font shorthand, because the shorthand resets it. */
+  --font-adjust: none;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #1a2238;
+  --canvas-image: linear-gradient(180deg, #1A2238 0px, #1A2238 96px, #4A2418 100%);
+  --slab: #232836;
+  --slab-sunken: #2d3343;
+  --slab-deep: #383f51;
+  --ink: #ece8e3;
+  --ink-hover: #d5d0c9;
+  --ink-muted: #aeb3bf;
+  --ink-soft: #8b91a0;
+  --ink-faint: #5a6070;
+  --on-ink: #161c2b;
+  --highlight: #3e5889;
+  --signal-alert: #f28b6c;
+  --signal-success: #9cc7a8;
+  --danger-text: #f5a48c;
+  --danger-wash: #3e241c;
+  --success-text: #a6d3b3;
+  --accent: #ef6a45;
+  --accent-hover: #f28b6c;
+  --on-accent: #161c2b;
+  --on-canvas: #ece8e3;
+  --on-canvas-muted: #c9c4bd;
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-color: var(--ink-faint) var(--canvas); background-color: var(--canvas); }
+body {
+  margin: 0;
+  width: 460px;
+  min-height: 200px;
+  padding: 0 16px 16px;
+  background-color: var(--canvas);
+  background-image: var(--canvas-image);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--font); font-size-adjust: var(--font-adjust);
+  font-variant-numeric: tabular-nums;
+  font-synthesis-weight: auto;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--highlight); color: var(--ink); }
+:root[data-theme='dark'] ::selection { color: var(--on-ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.bar { display: flex; align-items: center; gap: 12px; height: 52px; color: var(--on-canvas); }
+.logo { display: block; width: 32px; height: 32px; flex: none; }
+/* Helvetica can't be bundled (license), so the name uses the computer's own copy; Windows and ChromeOS show Arial. */
+/* The name, as on the welcome screen: Instrument Serif in ivory with a faint glow. */
+.wordmark {
+  font-family: var(--font); font-weight: 400; font-size: 1.75rem; line-height: 1; letter-spacing: 0.005em; white-space: nowrap;
+  color: #fbf6ee; text-shadow: 0 0 0.02em rgb(255 255 255 / 0.4), 0 0 0.08em rgb(255 255 255 / 0.2), 0 0 0.35em rgb(255 245 230 / 0.35), 0 0 0.8em rgb(255 240 225 / 0);
+  transition: text-shadow 450ms var(--ease);
+}
+/* Under the pointer the name lights up, like the welcome title. */
+.wordmark:hover {
+  text-shadow: 0 0 0.02em rgb(255 255 255 / 1), 0 0 0.08em rgb(255 255 255 / 0.85), 0 0 0.22em rgb(255 250 240 / 0.7), 0 0 0.6em rgb(255 240 225 / 0.55);
+}
+.spacer { flex: 1; }
+.icon-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--on-canvas); cursor: pointer;
+  transition: background-color 200ms var(--ease), scale 100ms var(--ease);
+}
+.icon-btn:hover { background: color-mix(in srgb, var(--on-canvas) 16%, transparent); }
+.icon-btn:focus-visible { outline-color: var(--on-canvas); }
+.icon-btn:active { scale: 0.97; }
+/* Spring with no overshoot (Apple's default, damping 1.0, response ~0.35s) as a CSS curve. */
+:root { --spring: linear(0, 0.0388 4.2%, 0.1274 8.3%, 0.2367 12.5%, 0.3494 16.7%, 0.456 20.8%, 0.5519 25%, 0.6352 29.2%, 0.7058 33.3%, 0.7646 37.5%, 0.813 41.7%, 0.8522 45.8%, 0.8838 50%, 0.909 54.2%, 0.9291 58.3%, 0.9449 62.5%, 0.9573 66.7%, 0.967 70.8%, 0.9745 75%, 0.9804 79.2%, 0.985 83.3%, 0.9885 87.5%, 0.9912 91.7%, 0.9933 95.8%, 1); }
+
+/* Theme switch: an iOS-style switch. The knob carries the current theme's icon;
+   the track shows the other one faintly, on the side the knob will travel to. */
+.theme-switch {
+  display: grid; place-items: center; height: 44px; padding: 0 2px; border: 0; background: transparent;
+  color: var(--on-canvas); cursor: pointer; border-radius: var(--radius-pill);
+}
+.theme-switch:focus-visible { outline-color: var(--on-canvas); }
+.ts-track {
+  position: relative; display: block; width: 52px; height: 30px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--on-canvas) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-canvas) 10%, transparent);
+  transition: background-color 200ms var(--ease);
+}
+.theme-switch:hover .ts-track { background: color-mix(in srgb, var(--on-canvas) 26%, transparent); }
+:root[data-theme='dark'] .ts-track { background: color-mix(in srgb, var(--on-canvas) 24%, transparent); }
+:root[data-theme='dark'] .theme-switch:hover .ts-track { background: color-mix(in srgb, var(--on-canvas) 32%, transparent); }
+.ts-hint { position: absolute; top: 8px; width: 14px; height: 14px; opacity: 0.7; transition: opacity 200ms var(--ease); }
+.ts-hint-moon { right: 8px; }
+.ts-hint-sun { left: 8px; opacity: 0; }
+:root[data-theme='dark'] .ts-hint-moon { opacity: 0; }
+:root[data-theme='dark'] .ts-hint-sun { opacity: 0.7; }
+/* The knob slides with the spring and, like iOS, stretches toward its travel while pressed. */
+.ts-knob {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: var(--radius-pill);
+  background: var(--on-canvas); color: var(--canvas);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 3px 8px rgb(0 0 0 / 0.14);
+  transition: left 420ms var(--spring), width 420ms var(--spring);
+}
+:root[data-theme='dark'] .ts-knob { left: calc(100% - 3px - 24px); }
+.theme-switch:active .ts-knob { width: 30px; }
+.theme-switch:active .ts-hint { opacity: 0; }
+:root[data-theme='dark'] .theme-switch:active .ts-knob { left: calc(100% - 3px - 30px); }
+.ts-knob svg {
+  position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; stroke-width: 2;
+  transition: opacity 200ms var(--ease), rotate 420ms var(--spring), scale 420ms var(--spring);
+}
+.ts-moon { opacity: 0; rotate: -90deg; scale: 0.6; }
+:root[data-theme='dark'] .ts-sun { opacity: 0; rotate: 90deg; scale: 0.6; }
+:root[data-theme='dark'] .ts-moon { opacity: 1; rotate: 0deg; scale: 1; }
+
+/* Settings icon: on hover the three slider knobs move, two up and one down, like being adjusted. */
+.sliders path { transition: d 420ms var(--spring); }
+.sliders .s1 { d: path('M4 21V14M4 10V3M1 14H7'); }
+.sliders .s2 { d: path('M12 21V12M12 8V3M9 8H15'); transition-delay: 30ms; }
+.sliders .s3 { d: path('M20 21V16M20 12V3M17 16H23'); transition-delay: 60ms; }
+.icon-btn:hover .sliders .s1 { d: path('M4 21V9M4 5V3M1 9H7'); }
+.icon-btn:hover .sliders .s2 { d: path('M12 21V18M12 14V3M9 14H15'); }
+.icon-btn:hover .sliders .s3 { d: path('M20 21V11M20 7V3M17 11H23'); }
+
+main { display: flex; flex-direction: column; gap: 12px; }
+main > .wide { margin-top: 0; }
+
+.card { background: var(--slab); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; }
+/* Type: three sizes (26 / 17 / 15 px; keycaps 16), all regular weight. Instrument Serif has one weight, so
+   hierarchy comes from size and ink vs grey, not Chrome's fake bold. */
+.title { margin: 0 0 12px; font-size: 1.625rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; }
+.heading { margin: 0; font-size: 1.0625rem; font-weight: 400; line-height: 1.3; }
+.meta { margin: 0; font-size: 0.9375rem; line-height: 1.4; letter-spacing: 0.005em; color: var(--ink-muted); }
+.label { display: block; margin: 14px 0 6px; font-size: 1.0625rem; font-weight: 400; line-height: 1.3; }
+.card > .label:first-of-type { margin-top: 0; }
+.card > .meta + .label { margin-top: 14px; }
+
+.input {
+  width: 100%; min-height: 48px; padding: 12px 16px;
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  background: var(--slab-sunken); color: var(--ink);
+  font: 400 1rem/1.45 var(--font); font-size-adjust: var(--font-adjust); resize: vertical;
+  transition: border-color 200ms var(--ease);
+}
+.input:hover { border-color: var(--slab-deep); }
+.input::placeholder { color: var(--ink-soft); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-pill);
+  background: var(--slab); color: var(--ink); font: 400 1.0625rem var(--font); font-size-adjust: var(--font-adjust);
+  cursor: pointer; text-decoration: none;
+  transition: background-color 200ms var(--ease), scale 100ms var(--ease);
+}
+.btn:hover { background: var(--slab-sunken); }
+.btn:active { scale: 0.97; }
+.card .btn { background: var(--slab-sunken); }
+.card .btn:hover { background: var(--slab-deep); }
+.btn-primary, .card .btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover, .card .btn-primary:hover { background: var(--accent-hover); }
+.btn[disabled] { cursor: progress; }
+.wide { width: 100%; margin-top: 16px; }
+
+.status {
+  margin: 12px 0 0; padding: 12px 16px; border-radius: var(--radius-md);
+  font-size: 0.9375rem; line-height: 1.4; background: var(--slab-sunken); color: var(--ink);
+}
+.status.error { background: var(--danger-wash); color: var(--danger-text); }
+.status.ok { color: var(--success-text); }
+
+/* How to use */
+.demo {
+  display: block; width: 100%; max-width: 312px; margin: 0 auto; height: auto; aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md); background: var(--slab-sunken); object-fit: cover;
+}
+.steps { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.step-n {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font-size: 0.9375rem; font-weight: 400; line-height: 1;
+}
+.steps .heading { font-size: 1.0625rem; line-height: 1.3; padding-top: 3px; }
+.steps .meta { margin-top: 2px; }
+.grow { flex: 1; min-width: 0; }
+.keys { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.keys li { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.9375rem; line-height: 1.2; color: var(--ink-muted); }
+/* Skeuomorphic keycaps: a slightly domed top face, a lit top edge, a darker skirt below and a soft
+   drop shadow, like a real keyboard key. */
+.combo { display: flex; gap: 4px; padding: 0; background: none; }
+.cap {
+  display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 7px; margin-bottom: 4px;
+  border-radius: 8px; color: #2a2d33;
+  font: 400 1rem/1 var(--font); font-size-adjust: var(--font-adjust);
+  background:
+    radial-gradient(120% 90% at 50% 20%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, #fbfaf8 0%, #e9e6e1 100%);
+  border: 1px solid rgb(0 0 0 / 0.14);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgb(0 0 0 / 0.06),
+    0 3px 0 #b9b4ad,
+    0 4px 1px rgb(0 0 0 / 0.18),
+    0 7px 10px rgb(0 0 0 / 0.2);
+  text-shadow: 0 1px 0 #fff;
+}
+:root[data-theme='dark'] .cap {
+  color: #e9ebf0; text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
+  background:
+    radial-gradient(120% 90% at 50% 20%, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, #474d5e 0%, #343947 100%);
+  border-color: rgb(0 0 0 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -2px 0 rgb(0 0 0 / 0.2),
+    0 3px 0 #1b1e27,
+    0 4px 1px rgb(0 0 0 / 0.4),
+    0 7px 10px rgb(0 0 0 / 0.45);
+}
+.cap.word { padding: 0 6px; font-size: 0.8125rem; }
+/* Small, quiet button under the keys that opens Chrome's shortcut settings. */
+.mini-btn {
+  display: block; margin: 8px auto 0; min-height: 28px; padding: 0 14px;
+  border: 1px solid rgb(31 43 69 / 0.14); border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.3); color: var(--ink-muted);
+  font: 400 0.9375rem/1 var(--font); font-size-adjust: var(--font-adjust); cursor: pointer;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), scale 100ms var(--ease);
+}
+.mini-btn:hover { background: rgb(255 255 255 / 0.55); color: var(--ink); }
+.mini-btn:active { scale: 0.97; }
+:root[data-theme='dark'] .mini-btn { border-color: rgb(255 255 255 / 0.14); background: rgb(255 255 255 / 0.06); }
+:root[data-theme='dark'] .mini-btn:hover { background: rgb(255 255 255 / 0.12); }
+
+/* Frosted glass card (the How to use card): see-through, blurred, with a lit edge. */
+.card.glass .title { margin-bottom: 12px; }
+.card.glass {
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.42));
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 rgb(255 255 255 / 0.25), 0 12px 32px rgb(20 25 45 / 0.22);
+}
+:root[data-theme='dark'] .card.glass {
+  background: linear-gradient(150deg, rgb(40 46 62 / 0.62), rgb(28 32 44 / 0.42));
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 12px 32px rgb(0 0 0 / 0.4);
+}
+
+/* Palette tiles: two columns, so every palette shows without sideways scrolling. */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tile {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+  padding: 8px 12px 8px 14px; min-height: 44px; border: 0; border-radius: var(--radius-md);
+  background: var(--slab-sunken); color: var(--ink); font: 400 0.9375rem var(--font); font-size-adjust: var(--font-adjust); cursor: pointer;
+  transition: background-color 200ms var(--ease);
+}
+.tile:hover { background: var(--slab-deep); }
+.tile[aria-checked='true'] { background: var(--ink); color: var(--on-ink); }
+.swatches { display: flex; gap: 4px; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+
+/* Connect: smaller fields and button, each with a one-line explanation under it. */
+#view-setup .input { min-height: 40px; padding: 8px 14px; border-radius: 12px; }
+#view-setup .btn { min-height: 40px; }
+.hint { margin-top: 6px; color: var(--ink-muted); }
+.card > .hint + .label { margin-top: 14px; }
+.card .hint + .wide { margin-top: 16px; }
+.section-hint { margin: -4px 0 12px; }
+
+/* Settings cards share the How to use card's frosted glass, so the fields and tiles inside go see-through too. */
+.card.glass .input, .card.glass .status { background: rgb(255 255 255 / 0.45); border-color: rgb(31 43 69 / 0.1); }
+.card.glass .input:hover { border-color: rgb(31 43 69 / 0.22); }
+.card.glass .status.error { background: var(--danger-wash); }
+.card.glass .tile { background: rgb(255 255 255 / 0.4); box-shadow: inset 0 0 0 1px rgb(31 43 69 / 0.08); }
+.card.glass .tile:hover { background: rgb(255 255 255 / 0.65); }
+.card.glass .tile[aria-checked='true'] { background: var(--ink); box-shadow: none; }
+:root[data-theme='dark'] .card.glass .input, :root[data-theme='dark'] .card.glass .status { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.1); }
+:root[data-theme='dark'] .card.glass .input:hover { border-color: rgb(255 255 255 / 0.22); }
+:root[data-theme='dark'] .card.glass .status.error { background: var(--danger-wash); }
+:root[data-theme='dark'] .card.glass .tile { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+:root[data-theme='dark'] .card.glass .tile:hover { background: rgb(255 255 255 / 0.12); }
+:root[data-theme='dark'] .card.glass .tile[aria-checked='true'] { background: var(--ink); box-shadow: none; }
+
+/* A faint light ring keeps dark swatches visible on a dark tile. */
+.tile[aria-checked='true'] .swatch, :root[data-theme='dark'] .tile .swatch { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+:root[data-theme='dark'] .tile[aria-checked='true'] .swatch { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+
+/* Link previews: a title row with an on/off switch, the short description below it. */
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.switch-row .title { margin: 0; }
+.switch {
+  flex: none; position: relative; width: 44px; height: 26px; padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: rgb(31 43 69 / 0.2); cursor: pointer; transition: background-color 200ms var(--ease);
+}
+.switch:hover { background: rgb(31 43 69 / 0.28); }
+.switch .knob {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); transition: transform 200ms var(--ease);
+}
+.switch[aria-checked='true'] { background: var(--accent); }
+.switch[aria-checked='true']:hover { background: var(--accent-hover); }
+.switch[aria-checked='true'] .knob { transform: translateX(18px); }
+:root[data-theme='dark'] .switch { background: rgb(255 255 255 / 0.18); }
+:root[data-theme='dark'] .switch:hover { background: rgb(255 255 255 / 0.26); }
+:root[data-theme='dark'] .switch[aria-checked='true'] { background: var(--accent); }
+:root[data-theme='dark'] .switch .knob { background: #f4f1ed; }
+
+kbd {
+  font: 400 0.8125rem var(--font); font-size-adjust: var(--font-adjust); padding: 2px 10px; border-radius: var(--radius-pill);
+  background: var(--slab-sunken); color: var(--ink); white-space: nowrap;
+}
+
+/* Shortcut panel: glides down from under the keycaps when "Change shortcuts" is pressed. While it is
+   open the demo video folds away, so the popup stays inside Chrome's 600px limit. */
+.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--ease), opacity 260ms var(--ease); }
+.fold > .fold-inner { min-height: 0; overflow: hidden; }
+.demo-fold.folded { grid-template-rows: 0fr; opacity: 0; }
+.key-panel { grid-template-rows: 0fr; opacity: 0; }
+.key-panel.open { grid-template-rows: 1fr; opacity: 1; }
+.key-panel .fold-inner > div { transform: translateY(-14px); transition: transform 360ms var(--ease); }
+.key-panel.open .fold-inner > div { transform: none; }
+.key-rows { list-style: none; margin: 8px 0 0; padding: 2px 12px; border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.32); border: 1px solid rgb(31 43 69 / 0.1); }
+:root[data-theme='dark'] .key-rows { background: rgb(255 255 255 / 0.05); border-color: rgb(255 255 255 / 0.1); }
+.key-rows li { display: flex; align-items: center; gap: 10px; padding: 8px 0 6px; }
+.key-rows li + li { border-top: 1px solid rgb(31 43 69 / 0.1); }
+:root[data-theme='dark'] .key-rows li + li { border-top-color: rgb(255 255 255 / 0.08); }
+.key-rows .key-label { flex: 1; min-width: 0; font-size: 0.9375rem; line-height: 1.25; color: var(--ink); }
+.key-rows .combo { flex: none; }
+.pencil {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 4px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-muted); cursor: pointer;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+.pencil:hover { background: rgb(255 255 255 / 0.45); color: var(--ink); }
+:root[data-theme='dark'] .pencil:hover { background: rgb(255 255 255 / 0.1); }
+.pencil svg { width: 17px; height: 17px; }
+.key-note { margin: 6px 0 0; text-align: center; }
+.key-note.error { color: var(--danger-text); }
+/* Recording new keys: the old keys fade and their edges turn dashed until the new keys are pressed. */
+.key-rows .cap { transition: opacity 200ms var(--ease), background-color 200ms var(--ease), box-shadow 200ms var(--ease); }
+.key-rows li.recording .cap {
+  opacity: 0.3; background: transparent; border: 1.5px dashed currentColor; box-shadow: none; text-shadow: none;
+}
+.pencil[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.pencil[aria-pressed='true']:hover { background: var(--accent-hover); color: var(--on-accent); }
+@keyframes cap-set { from { transform: translateY(-3px) scale(0.9); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.combo.just-set .cap { animation: cap-set 260ms var(--ease) both; }
+.combo.just-set .cap:nth-child(2) { animation-delay: 40ms; }
+.combo.just-set .cap:nth-child(3) { animation-delay: 80ms; }
+.combo.just-set .cap:nth-child(4) { animation-delay: 120ms; }
+
+/* Mac "Reduce transparency": the glass cards turn solid paper. */
+.demo-wrap { position: relative; max-width: 312px; margin: 0 auto; }
+#replay-tour { margin-top: 12px; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .card.glass, :root[data-theme='dark'] .card.glass {
+    background: var(--slab); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  /* On a solid paper card, the fields and tiles step down one shade so they still stand out. */
+  .card.glass .input, .card.glass .status, .card.glass .tile, .key-rows, .mini-btn,
+  :root[data-theme='dark'] .card.glass .input, :root[data-theme='dark'] .card.glass .status,
+  :root[data-theme='dark'] .card.glass .tile, :root[data-theme='dark'] .key-rows, :root[data-theme='dark'] .mini-btn { background: var(--slab-sunken); }
+  .card.glass .tile:hover, :root[data-theme='dark'] .card.glass .tile:hover { background: var(--slab-deep); }
+  .card.glass .tile[aria-checked='true'], :root[data-theme='dark'] .card.glass .tile[aria-checked='true'] { background: var(--ink); }
+  .card.glass .status.error { background: var(--danger-wash); }
+}
+/* Mac "Increase contrast": solid cards with a clear ink border, and darker grey text. */
+@media (prefers-contrast: more) {
+  .card.glass, :root[data-theme='dark'] .card.glass {
+    background: var(--slab); -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 1.5px solid var(--ink); box-shadow: none;
+  }
+  .card.glass .input, .card.glass .tile, .mini-btn, .key-rows { border: 1px solid var(--ink); box-shadow: none; }
+  .card.glass .meta, .card.glass .keys li, .mini-btn { color: color-mix(in srgb, var(--ink) 80%, var(--ink-muted)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active, .icon-btn:active { scale: 1; }
+  .theme-switch:active .ts-knob { width: 24px; }
+  :root[data-theme='dark'] .theme-switch:active .ts-knob { left: calc(100% - 3px - 24px); }
+  .icon-btn:hover .sliders .s1 { d: path('M4 21V14M4 10V3M1 14H7'); }
+  .icon-btn:hover .sliders .s2 { d: path('M12 21V12M12 8V3M9 8H15'); }
+  .icon-btn:hover .sliders .s3 { d: path('M20 21V16M20 12V3M17 16H23'); }
+}
+
+/* Moving between the main view and settings: the old view eases out the way you're going and the
+   new one comes in behind it, on the spring (popup.js marks the direction on the root). A theme
+   change cross-fades. Reduced motion keeps only the cross-fade. */
+main { view-transition-name: view; }
+::view-transition-group(view) { animation-duration: 420ms; animation-timing-function: var(--spring); }
+:root[data-vt='forward'] { --vt-dir: 1; }
+:root[data-vt='back'] { --vt-dir: -1; }
+:root[data-vt='forward']::view-transition-old(view), :root[data-vt='back']::view-transition-old(view) {
+  animation: 140ms var(--ease) both vt-out;
+}
+:root[data-vt='forward']::view-transition-new(view), :root[data-vt='back']::view-transition-new(view) {
+  animation: 200ms var(--ease) 60ms both vt-fade-in, 420ms var(--spring) both vt-slide-in;
+}
+:root[data-vt='theme']::view-transition-old(root), :root[data-vt='theme']::view-transition-new(root),
+:root[data-vt='theme']::view-transition-old(view), :root[data-vt='theme']::view-transition-new(view) {
+  animation-duration: 320ms; animation-timing-function: var(--ease);
+}
+@keyframes vt-out { to { opacity: 0; translate: calc(var(--vt-dir) * -18px) 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-slide-in { from { translate: calc(var(--vt-dir) * 18px) 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 180ms !important; translate: none !important; }
+  @keyframes vt-slide-in { from { translate: 0 0; } }
+}

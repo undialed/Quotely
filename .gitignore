@@ -1,0 +1,2 @@
+# Built extension packages (rebuild from extension/ when needed)
+store/*.zip

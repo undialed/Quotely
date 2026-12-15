@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-12T15:13:26.807Z",
+        "reason": "user's design-prompt.md (docs/design-prompt.md line 85) mandates 'One family: Inter'"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "apps-script/Index.html"
+        ],
+        "createdAt": "2026-12-12T15:13:26.819Z",
+        "reason": "user's design-prompt.md specifies the warm tan canvas #EADFD4 and cream slab #FBF7F2 (lines 15-28); other palettes are options from the user's request"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "extension/popup.html"
+        ],
+        "createdAt": "2026-12-12T15:13:26.830Z",
+        "reason": "user's design-prompt.md specifies the warm tan canvas #EADFD4 and cream slab #FBF7F2 (lines 15-28); other palettes are options from the user's request"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-14T06:12:32.044Z",
+        "reason": "user requested: asked to change the overall font to Instrument Serif via a reference screenshot (2026-12-13)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-14T09:25:00.000Z",
+        "reason": "user requested: asked to set the app name in Helvetica (2026-12-14)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "extension/welcome.html"
+        ],
+        "createdAt": "2026-12-15T10:58:26.191Z",
+        "reason": "Claude: the only hits are the drawn browser's tab strip and toolbar in the welcome tour (m-tabs, m-toolbar); tabs sit on the toolbar like a real browser, and toolbar items are centered by a fixed height"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "extension/welcome.html"
+        ],
+        "createdAt": "2026-12-15T18:22:33.977Z",
+        "reason": "user requested: glowing ivory title modeled on their reference photo (2026-12-15)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "extension/popup.html"
+        ],
+        "createdAt": "2026-12-15T18:38:33.897Z",
+        "reason": "user requested: glowing ivory Quotely name with hover glow, matching the welcome title (2026-12-15)"
+      }
+    ]
+  }
+}

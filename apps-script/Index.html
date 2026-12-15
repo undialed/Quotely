@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotely</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <script id="palettes" type="application/json">{"frenchblue":{"name":"French Blue","blurb":"French blue to burnt coral, chalk, navy ink","light":{"canvas":"#3E5889","canvas-image":"linear-gradient(180deg, #3E5889 0px, #3E5889 96px, #EF6A45 100%)","slab":"#F4F1ED","slab-sunken":"#DED9D3","slab-deep":"#D2CCC4","ink":"#1F2B45","ink-hover":"#2E3D5E","ink-muted":"#4E5A70","ink-soft":"#6E7789","ink-faint":"#A9AEB8","on-ink":"#F4F1ED","highlight":"#F7B9A6","signal-alert":"#EF6A45","signal-success":"#7FA38A","danger-text":"#A93E22","danger-wash":"#FBE1D8","success-text":"#3F6B4E","accent":"#3E5889","accent-hover":"#34497A","on-accent":"#F4F1ED","on-canvas":"#F4F1ED","on-canvas-muted":"#E6E1DA"},"dark":{"canvas":"#1A2238","canvas-image":"linear-gradient(180deg, #1A2238 0px, #1A2238 96px, #4A2418 100%)","slab":"#232836","slab-sunken":"#2D3343","slab-deep":"#383F51","ink":"#ECE8E3","ink-hover":"#D5D0C9","ink-muted":"#AEB3BF","ink-soft":"#8B91A0","ink-faint":"#5A6070","on-ink":"#161C2B","highlight":"#3E5889","signal-alert":"#F28B6C","signal-success":"#9CC7A8","danger-text":"#F5A48C","danger-wash":"#3E241C","success-text":"#A6D3B3","accent":"#EF6A45","accent-hover":"#F28B6C","on-accent":"#161C2B","on-canvas":"#ECE8E3","on-canvas-muted":"#C9C4BD"}},"terracotta":{"name":"Terracotta","blurb":"Linen paper, charcoal ink, terracotta","light":{"canvas":"#F4EDDE","slab":"#FBF8F1","slab-sunken":"#EDE3CF","slab-deep":"#E4D7BF","ink":"#28282A","ink-hover":"#3C3C3F","ink-muted":"#5C5853","ink-soft":"#7A746C","ink-faint":"#B3A996","on-ink":"#F4EDDE","highlight":"#E8B5AA","signal-alert":"#A54E46","signal-success":"#8FA672","danger-text":"#8E3B33","danger-wash":"#F3DCD4","success-text":"#4F6A3E","accent":"#A54E46","accent-hover":"#8E423B","on-accent":"#F4EDDE","canvas-image":"none","on-canvas":"#28282A","on-canvas-muted":"#5C5853"},"dark":{"canvas":"#1E1E20","slab":"#28282A","slab-sunken":"#323234","slab-deep":"#3C3C3F","ink":"#F4EDDE","ink-hover":"#DDD5C5","ink-muted":"#B0A99E","ink-soft":"#8F8980","ink-faint":"#5E5A55","on-ink":"#1E1E20","highlight":"#A54E46","signal-alert":"#E39486","signal-success":"#A3C48F","danger-text":"#F0A090","danger-wash":"#3A2522","success-text":"#A9CF97","accent":"#A54E46","accent-hover":"#8E423B","on-accent":"#F4EDDE","canvas-image":"none","on-canvas":"#F4EDDE","on-canvas-muted":"#B0A99E"}},"clay":{"name":"Clay","blurb":"Tan paper, brown-black ink, gold, terracotta","light":{"canvas":"#EADFD4","slab":"#FBF7F2","slab-sunken":"#F3EBE2","slab-deep":"#E4D7CA","ink":"#2A1E17","ink-hover":"#46362B","ink-muted":"#6B5C51","ink-soft":"#8A7A6E","ink-faint":"#B8A99C","on-ink":"#FBF7F2","highlight":"#F2C46D","signal-alert":"#C9644A","signal-success":"#8FA672","danger-text":"#9B4632","danger-wash":"#F3DDD3","success-text":"#5D7044","accent":"#2A1E17","accent-hover":"#46362B","on-accent":"#FBF7F2","canvas-image":"none","on-canvas":"#2A1E17","on-canvas-muted":"#6B5C51"},"dark":{"canvas":"#161412","slab":"#23201D","slab-sunken":"#2E2A26","slab-deep":"#38332E","ink":"#F2F0EB","ink-hover":"#D9D5CD","ink-muted":"#AAA49C","ink-soft":"#8A847C","ink-faint":"#5E5A54","on-ink":"#161412","highlight":"#8A5A0A","signal-alert":"#E89A7E","signal-success":"#9CC78B","danger-text":"#EE9D82","danger-wash":"#3A2720","success-text":"#A9D097","accent":"#F2F0EB","accent-hover":"#D9D5CD","on-accent":"#161412","canvas-image":"none","on-canvas":"#F2F0EB","on-canvas-muted":"#AAA49C"}},"sage":{"name":"Sage","blurb":"Sage paper, forest ink, mustard, rust","light":{"canvas":"#DDE1D3","slab":"#F8F9F3","slab-sunken":"#EEF1E6","slab-deep":"#DCE1D0","ink":"#1E2A22","ink-hover":"#34433A","ink-muted":"#56645A","ink-soft":"#7D8A80","ink-faint":"#AAB5AC","on-ink":"#F8F9F3","highlight":"#E9B949","signal-alert":"#B8583A","signal-success":"#6F8F5A","danger-text":"#8E3F28","danger-wash":"#F0DDD3","success-text":"#4E6B3E","accent":"#1E2A22","accent-hover":"#34433A","on-accent":"#F8F9F3","canvas-image":"none","on-canvas":"#1E2A22","on-canvas-muted":"#56645A"},"dark":{"canvas":"#121612","slab":"#1E241F","slab-sunken":"#283029","slab-deep":"#323B33","ink":"#EEF1EA","ink-hover":"#D3D9CF","ink-muted":"#A3ADA2","ink-soft":"#858F84","ink-faint":"#59625A","on-ink":"#121612","highlight":"#7A5A08","signal-alert":"#E39A7E","signal-success":"#A4C98F","danger-text":"#EBA088","danger-wash":"#3A2820","success-text":"#AED39A","accent":"#EEF1EA","accent-hover":"#D3D9CF","on-accent":"#121612","canvas-image":"none","on-canvas":"#EEF1EA","on-canvas-muted":"#A3ADA2"}},"harbor":{"name":"Harbor","blurb":"Fog grey, navy ink, apricot, brick","light":{"canvas":"#D8DEE4","slab":"#F7F9FB","slab-sunken":"#EDF1F5","slab-deep":"#DCE3EA","ink":"#17212C","ink-hover":"#2C3A48","ink-muted":"#556270","ink-soft":"#7C8895","ink-faint":"#A9B4BF","on-ink":"#F7F9FB","highlight":"#F2B872","signal-alert":"#C0574A","signal-success":"#6E9A86","danger-text":"#96392E","danger-wash":"#F2DEDA","success-text":"#3F6E5A","accent":"#17212C","accent-hover":"#2C3A48","on-accent":"#F7F9FB","canvas-image":"none","on-canvas":"#17212C","on-canvas-muted":"#556270"},"dark":{"canvas":"#10151B","slab":"#1B232C","slab-sunken":"#252F3A","slab-deep":"#2F3A46","ink":"#EEF2F6","ink-hover":"#D2DAE2","ink-muted":"#A1ACB8","ink-soft":"#828E9A","ink-faint":"#56616C","on-ink":"#10151B","highlight":"#8A4F0E","signal-alert":"#EC9C90","signal-success":"#92C8B0","danger-text":"#F0A296","danger-wash":"#3B2624","success-text":"#A2D6BE","accent":"#EEF2F6","accent-hover":"#D2DAE2","on-accent":"#10151B","canvas-image":"none","on-canvas":"#EEF2F6","on-canvas-muted":"#A1ACB8"}},"plum":{"name":"Plum","blurb":"Rose paper, aubergine ink, marigold, berry","light":{"canvas":"#E9DDE0","slab":"#FCF7F8","slab-sunken":"#F4EBEE","slab-deep":"#E6D7DC","ink":"#2A1823","ink-hover":"#43293A","ink-muted":"#6E5664","ink-soft":"#8F7A86","ink-faint":"#BBA8B2","on-ink":"#FCF7F8","highlight":"#F4C76A","signal-alert":"#B94E5C","signal-success":"#7E9A6E","danger-text":"#93323F","danger-wash":"#F5DCE0","success-text":"#55703F","accent":"#2A1823","accent-hover":"#43293A","on-accent":"#FCF7F8","canvas-image":"none","on-canvas":"#2A1823","on-canvas-muted":"#6E5664"},"dark":{"canvas":"#171115","slab":"#241B21","slab-sunken":"#2F242B","slab-deep":"#3A2D36","ink":"#F3EDF0","ink-hover":"#DCD2D7","ink-muted":"#B3A4AC","ink-soft":"#918390","ink-faint":"#62555D","on-ink":"#171115","highlight":"#8A5A0A","signal-alert":"#EE9AA6","signal-success":"#A8C996","danger-text":"#F2A0AB","danger-wash":"#3D2329","success-text":"#B3D3A2","accent":"#F3EDF0","accent-hover":"#DCD2D7","on-accent":"#171115","canvas-image":"none","on-canvas":"#F3EDF0","on-canvas-muted":"#B3A4AC"}},"newsprint":{"name":"Newsprint","blurb":"Newsprint grey, charcoal ink, ochre, press red","light":{"canvas":"#E4E1D9","slab":"#FAF9F5","slab-sunken":"#F0EEE7","slab-deep":"#E1DDD2","ink":"#1D1C1A","ink-hover":"#34322E","ink-muted":"#5E5B54","ink-soft":"#85817A","ink-faint":"#B3AEA4","on-ink":"#FAF9F5","highlight":"#EDC55B","signal-alert":"#C2412D","signal-success":"#6F8B5B","danger-text":"#9A3221","danger-wash":"#F3DBD3","success-text":"#4D6A3C","accent":"#1D1C1A","accent-hover":"#34322E","on-accent":"#FAF9F5","canvas-image":"none","on-canvas":"#1D1C1A","on-canvas-muted":"#5E5B54"},"dark":{"canvas":"#141413","slab":"#20201E","slab-sunken":"#2A2A27","slab-deep":"#353531","ink":"#F1F0EC","ink-hover":"#D8D6D0","ink-muted":"#ABA8A1","ink-soft":"#8B8881","ink-faint":"#5D5B56","on-ink":"#141413","highlight":"#85600A","signal-alert":"#EE9580","signal-success":"#A3C48F","danger-text":"#F09C88","danger-wash":"#3B2621","success-text":"#AFCF9C","accent":"#F1F0EC","accent-hover":"#D8D6D0","on-accent":"#141413","canvas-image":"none","on-canvas":"#F1F0EC","on-canvas-muted":"#ABA8A1"}}}</script>
+  <script>
+    // Theme and palette before first paint, so the wrong colors never flash.
+    (function () {
+      var root = document.documentElement;
+      var theme = null, palette = 'frenchblue';
+      try { theme = localStorage.getItem('nc-theme'); palette = localStorage.getItem('nc-palette') || 'frenchblue'; } catch (e) {}
+      var dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      try {
+        var all = JSON.parse(document.getElementById('palettes').textContent);
+        var p = all[palette] || all.frenchblue;
+        var vars = dark ? p.dark : p.light;
+        Object.keys(vars).forEach(function (k) { root.style.setProperty('--' + k, vars[k]); });
+        root.setAttribute('data-palette', all[palette] ? palette : 'frenchblue');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Instrument Serif (loaded above) has one weight; Chrome draws the bold (600) from it. */
+    :root {
+      color-scheme: light;
+      --canvas: #3e5889; --canvas-image: linear-gradient(180deg, #3E5889 0px, #3E5889 96px, #EF6A45 100%); --slab: #f4f1ed; --slab-sunken: #ded9d3; --slab-deep: #d2ccc4; --ink: #1f2b45; --ink-hover: #2e3d5e; --ink-muted: #4e5a70; --ink-soft: #6e7789; --ink-faint: #a9aeb8; --on-ink: #f4f1ed; --highlight: #f7b9a6; --signal-alert: #ef6a45; --signal-success: #7fa38a; --danger-text: #a93e22; --danger-wash: #fbe1d8; --success-text: #3f6b4e; --accent: #3e5889; --accent-hover: #34497a; --on-accent: #f4f1ed; --on-canvas: #f4f1ed; --on-canvas-muted: #e6e1da;
+      --scrim: rgb(17 17 17 / 0.4);
+      --shadow-float: 0 8px 24px rgb(17 17 17 / 0.06);
+      --font: 'Instrument Serif', Georgia, serif;
+      /* Re-declared after each font shorthand, because the shorthand resets it. */
+      --font-adjust: none;
+      --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-xl: 32px; --radius-pill: 999px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+    :root[data-theme='dark'] {
+      color-scheme: dark;
+      --canvas: #1a2238; --canvas-image: linear-gradient(180deg, #1A2238 0px, #1A2238 96px, #4A2418 100%); --slab: #232836; --slab-sunken: #2d3343; --slab-deep: #383f51; --ink: #ece8e3; --ink-hover: #d5d0c9; --ink-muted: #aeb3bf; --ink-soft: #8b91a0; --ink-faint: #5a6070; --on-ink: #161c2b; --highlight: #3e5889; --signal-alert: #f28b6c; --signal-success: #9cc7a8; --danger-text: #f5a48c; --danger-wash: #3e241c; --success-text: #a6d3b3; --accent: #ef6a45; --accent-hover: #f28b6c; --on-accent: #161c2b; --on-canvas: #ece8e3; --on-canvas-muted: #c9c4bd;
+      --shadow-float: 0 8px 24px rgb(0 0 0 / 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { background-color: var(--canvas); scrollbar-color: var(--ink-faint) var(--canvas); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background-color: var(--canvas); background-image: var(--canvas-image); background-attachment: fixed; color: var(--ink);
+      font: 400 1rem/1.55 var(--font); font-size-adjust: var(--font-adjust); font-variant-numeric: tabular-nums;
+      font-synthesis-weight: auto; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--highlight); color: var(--ink); }
+    :root[data-theme='dark'] ::selection { color: var(--on-ink); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+    .wrap { max-width: 75rem; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    .top { position: sticky; top: 0; z-index: 20; background: var(--canvas); }
+    .top .wrap { height: 72px; display: flex; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: 1; min-width: 0; color: var(--on-canvas); }
+    .logo { display: block; width: 36px; height: 36px; flex: none; }
+    .wordmark { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.25rem; font-weight: 400; letter-spacing: -0.015em; white-space: nowrap; }
+    .nav { display: flex; gap: 2px; padding: 4px; border-radius: var(--radius-pill); background: var(--slab); }
+    .nav a { padding: 0 16px; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font-size: 0.875rem; transition: background-color 200ms var(--ease); }
+    .nav a:hover { background: var(--slab-sunken); }
+    .nav a[aria-current='page'] { background: var(--accent); color: var(--on-accent); }
+    .top-actions { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-pill); background: var(--slab); color: var(--ink); font: 400 1rem var(--font); font-size-adjust: var(--font-adjust); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color 200ms var(--ease), scale 100ms var(--ease); }
+    .btn:hover { background: var(--slab-sunken); }
+    .btn:active { scale: 0.97; }
+    .btn.sm { min-height: 40px; padding: 0 16px; font-size: 0.875rem; }
+    .card .btn, .tile-card .btn { background: var(--slab-sunken); }
+    .card .btn:hover { background: var(--slab-deep); }
+    .btn-primary, .card .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover, .card .btn-primary:hover { background: var(--accent-hover); }
+    .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--on-canvas); cursor: pointer; transition: background-color 200ms var(--ease), scale 100ms var(--ease); }
+    .icon-btn:hover { background: color-mix(in srgb, var(--on-canvas) 16%, transparent); }
+    .icon-btn:focus-visible { outline-color: var(--on-canvas); }
+    .icon-btn:active { scale: 0.97; }
+    .i-sun { display: none; }
+    :root[data-theme='dark'] .i-sun { display: block; }
+    :root[data-theme='dark'] .i-moon { display: none; }
+
+    /* Type */
+    .display { color: var(--on-canvas); margin: 32px 0 8px; font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+    .lede { margin: 0 0 24px; color: var(--on-canvas-muted); max-width: 40rem; }
+    .title-xl { margin: 0; font-size: 2rem; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
+    .title { margin: 0; font-size: 1.5rem; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+    .heading { margin: 0; font-size: 1.125rem; font-weight: 400; line-height: 1.3; }
+    .meta { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--ink-muted); }
+    .micro { font-size: 0.875rem; line-height: 1.3; color: var(--ink-muted); }
+
+    /* Day selector tiles */
+    .days { display: flex; gap: 8px; overflow-x: auto; padding: 4px; margin: 0 -4px 24px; scrollbar-width: thin; }
+    .day { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: var(--radius-md); background: var(--slab); color: var(--ink); font: 400 0.875rem/1.3 var(--font); font-size-adjust: var(--font-adjust); cursor: pointer; text-align: left; transition: background-color 200ms var(--ease); }
+    .day:hover { background: var(--slab-sunken); }
+    .day .sub { font-size: 0.875rem; color: var(--ink-muted); }
+    .day[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
+    .day[aria-pressed='true'] .sub { color: var(--highlight); font-weight: 400; }
+
+    /* Layout */
+    .grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; padding-bottom: 64px; }
+    .col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+    .card { background: var(--slab); border-radius: var(--radius-lg); padding: 24px; min-width: 0; }
+
+    /* Featured day card */
+    .feature { display: flex; gap: 24px; align-items: flex-start; }
+    .count-tile { flex: none; width: 104px; padding: 12px; border-radius: var(--radius-lg); background: var(--ink); color: var(--on-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 104px; text-align: center; }
+    .count-tile .num { font-size: 3.5rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+    .count-tile .lbl { color: var(--highlight); font-size: 0.875rem; }
+    .feature-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .day-summary { margin: 8px 0 0; max-width: 42rem; }
+    .day-summary.muted { color: var(--ink-muted); }
+    .feature-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    /* Section cards and rows */
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .well { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--slab-sunken); }
+    .card-head .meta { margin-left: auto; }
+    .rows { list-style: none; margin: 0 -12px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .row { position: relative; padding: 10px 12px; border-radius: var(--radius-md); transition: background-color 200ms var(--ease); }
+    .row:hover, .row:focus-within { background: var(--slab-sunken); }
+    .row > a { display: block; color: var(--ink); text-decoration: none; line-height: 1.35; overflow-wrap: anywhere; }
+    .row > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .row .meta { margin-top: 3px; }
+    .inline-summary { display: none; margin: 6px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-muted); }
+
+    /* Hover summary: a floating slab panel */
+    .tip { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 10; padding: 16px; border-radius: var(--radius-lg); background: var(--slab); box-shadow: var(--shadow-float); font-size: 1rem; line-height: 1.5; color: var(--ink); opacity: 0; visibility: hidden; transform: translateY(4px); pointer-events: none; transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s linear 180ms; }
+    .tip p { margin: 0; }
+    .tip .meta { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+    .row:hover .tip, .row:focus-within .tip { opacity: 1; visibility: visible; transform: none; transition: opacity 180ms var(--ease), transform 180ms var(--ease); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--ink-soft); }
+    .dot.ok { background: var(--signal-success); }
+    .dot.warn { background: var(--signal-alert); }
+
+    .empty { border: 1.5px dashed var(--ink-faint); border-radius: var(--radius-lg); padding: 24px; }
+    .empty .meta { margin-top: 4px; }
+    .rows + .empty, .card .empty { margin-top: 4px; }
+
+    .side-rows { list-style: none; margin: 12px -12px 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .side-rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--radius-md); }
+    kbd { font: 400 0.875rem var(--font); font-size-adjust: var(--font-adjust); padding: 2px 10px; border-radius: var(--radius-pill); background: var(--slab-sunken); color: var(--ink); white-space: nowrap; }
+    .note { margin: 12px 0 0; font-size: 0.875rem; color: var(--ink-muted); }
+
+    .error-box { margin: 24px 0; padding: 16px 24px; border-radius: var(--radius-lg); background: var(--danger-wash); color: var(--danger-text); }
+
+    /* Loading placeholders: dashed, because the content does not exist yet */
+    .placeholder { height: 120px; border: 1.5px dashed var(--on-canvas-muted); border-radius: var(--radius-lg); }
+
+    /* Colors view */
+    .palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 24px; padding-bottom: 64px; }
+    .pal { display: flex; flex-direction: column; gap: 16px; }
+    .pal-preview { border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .pal-preview .pv-slab { border-radius: var(--radius-sm); padding: 12px; display: flex; align-items: center; gap: 12px; }
+    .pal-preview .pv-tile { width: 48px; height: 48px; border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 0.875rem; flex: none; }
+    .pal-preview .pv-lines { flex: 1; min-width: 0; }
+    .pal-preview .pv-pill { align-self: flex-start; border-radius: var(--radius-pill); padding: 6px 14px; font-size: 0.875rem; }
+    .pal-swatches { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pal-swatches li { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; }
+    .pal-swatches .sw { width: 20px; height: 20px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+    .pal-swatches .hex { margin-left: auto; color: var(--ink-muted); }
+
+    /* Phone bottom nav */
+    .bottom-nav { display: none; }
+
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px; }
+      .top .nav, .top .top-open { display: none; }
+      .card { padding: 16px; }
+      .feature { flex-direction: column; gap: 16px; }
+      .count-tile { width: auto; min-height: 0; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 10px; padding: 12px 20px; border-radius: var(--radius-pill); align-self: flex-start; }
+      .count-tile .num { font-size: 2.5rem; }
+      .title-xl { font-size: 1.625rem; }
+      main { padding-bottom: 96px; }
+      .bottom-nav { display: flex; position: fixed; left: 20px; right: 20px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30; padding: 6px; gap: 6px; border-radius: var(--radius-xl); background: var(--slab); box-shadow: var(--shadow-float); }
+      .bottom-nav a { flex: 0 0 auto; min-width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font-size: 0.875rem; transition: background-color 220ms var(--ease), flex-grow 220ms var(--ease); }
+      .bottom-nav a .lbl { display: none; }
+      .bottom-nav a[aria-current='page'] { flex: 1 1 auto; background: var(--accent); color: var(--on-accent); }
+      .bottom-nav a[aria-current='page'] .lbl { display: inline; }
+      .bottom-nav svg.i { width: 24px; height: 24px; }
+    }
+    /* Touch screens cannot hover, so the summary sits under each headline instead. */
+    @media (hover: none) {
+      .tip { display: none; }
+      .inline-summary { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .btn:active, .icon-btn:active { scale: 1; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22Z"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#chronicle" data-view="chronicle">
+        <svg class="logo" aria-hidden="true" focusable="false" width="36" height="36" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"> <defs> <linearGradient id="tlogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF9F6"/><stop offset="1" stop-color="#EAE7E1"/></linearGradient> <linearGradient id="qlogo" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="22"><stop offset="0" stop-color="#3E5889"/><stop offset="0.38" stop-color="#7F9BDA"/><stop offset="0.62" stop-color="#F6C7A6"/><stop offset="1" stop-color="#EF6A45"/></linearGradient> <radialGradient id="hlogo" gradientUnits="userSpaceOnUse" cx="7" cy="4" r="14"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient> <filter id="slogo" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="1.1" stdDeviation="1.1" flood-color="#1F2B45" flood-opacity="0.28"/></filter> <linearGradient id="rlogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient> <filter id="blogo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02 1.6" numOctaves="2" seed="3" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .8 -.15" result="w"/><feComposite in="w" in2="SourceGraphic" operator="in"/></filter> <filter id="nlogo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="7" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0" result="w"/><feComposite in="w" in2="SourceGraphic" operator="in"/></filter> </defs> <rect x="4" y="4" width="120" height="120" rx="27" fill="url(#tlogo)"/> <rect x="4.5" y="4.5" width="119" height="119" rx="26.5" fill="none" stroke="url(#rlogo)"/> <mask id="mlogo" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><g fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></g></mask> <g transform="translate(20.8 22) scale(3.6)"> <g filter="url(#slogo)"><rect width="24" height="24" fill="url(#qlogo)" mask="url(#mlogo)"/></g> <rect width="24" height="24" fill="url(#hlogo)" mask="url(#mlogo)"/> <g mask="url(#mlogo)"><rect width="24" height="24" opacity=".16" fill="#000" filter="url(#nlogo)"/></g> </g></svg>
+        <span class="wordmark">Quotely</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#chronicle" data-view="chronicle">Chronicle</a>
+        <a href="#colors" data-view="colors">Colors</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn sm top-open" id="open-doc-top" href="#" target="_blank" rel="noopener" hidden>Open the doc</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme">
+          <svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="view-chronicle">
+      <h1 class="display" id="day-heading">Chronicle</h1>
+      <p class="lede">Every headline the class posted, each with a short note on what it means.</p>
+      <div class="error-box" id="load-error" role="alert" hidden></div>
+      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+      <div class="grid">
+        <div class="col" id="main-col">
+          <div class="placeholder"></div>
+          <div class="placeholder"></div>
+        </div>
+        <aside class="col" aria-label="About">
+          <section class="card" aria-labelledby="keys-h">
+            <h2 class="title" id="keys-h">Add from any article</h2>
+            <p class="note">With the Quotely extension installed, press a shortcut on an article and it lands in today's section of the doc.</p>
+            <ul class="side-rows">
+              <li><span>International</span><kbd>Alt+Shift+1</kbd></li>
+              <li><span>National</span><kbd>Alt+Shift+2</kbd></li>
+              <li><span>Local / State</span><kbd>Alt+Shift+3</kbd></li>
+            </ul>
+            <p class="note">On a Mac, Alt is the Option key.</p>
+          </section>
+          <section class="card" aria-labelledby="sum-h">
+            <h2 class="title" id="sum-h">About the notes</h2>
+            <p class="note">Claude writes each note from the article. When a site blocks reading, the note says it is based on the headline only. Check anything important against the article itself.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="view-colors" hidden>
+      <h1 class="display">Colors</h1>
+      <p class="lede">Seven palettes in the same soft brutalist system. Each one is a paper, a slab, an ink, one accent and one signal color. Your choice is saved in this browser.</p>
+      <div class="palettes" id="palette-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="#chronicle" data-view="chronicle" aria-label="Chronicle"><svg class="i" aria-hidden="true"><use href="#i-paper"/></svg><span class="lbl">Chronicle</span></a>
+    <a href="#colors" data-view="colors" aria-label="Colors"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Colors</span></a>
+  </nav>
+
+  <script>
+  (function () {
+    var PALETTES = JSON.parse(document.getElementById('palettes').textContent);
+    var SECTIONS = [
+      { key: 'international', name: 'International', icon: 'i-globe', keys: 'Alt+Shift+1' },
+      { key: 'national', name: 'National', icon: 'i-flag', keys: 'Alt+Shift+2' },
+      { key: 'local', name: 'Local / State', icon: 'i-pin', keys: 'Alt+Shift+3' },
+      { key: 'other', name: 'Other', icon: 'i-list', keys: '' }
+    ];
+    var CONCURRENCY = 3;
+
+    var data = null;
+    var selected = null;
+    var status = {};      // url -> 'busy' | 'done' | 'failed'
+    var dayStatus = {};   // date -> 'busy' | 'done' | 'failed'
+
+    function $(id) { return document.getElementById(id); }
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function icon(id) {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'i');
+      svg.setAttribute('aria-hidden', 'true');
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#' + id);
+      svg.appendChild(use);
+      return svg;
+    }
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function host(url) { var m = String(url).match(/^https?:\/\/(?:www\.)?([^\/?#]+)/i); return m ? m[1] : ''; }
+    function norm(url) { return String(url).replace(/^https?:\/\/(www\.)?/i, '').replace(/[#?].*$/, '').replace(/\/+$/, '').toLowerCase(); }
+
+    /* ---------- theme and palette ---------- */
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+    function currentPalette() { return document.documentElement.getAttribute('data-palette') || 'clay'; }
+    function applyPalette(name) {
+      var p = PALETTES[name] || PALETTES.clay;
+      var vars = isDark() ? p.dark : p.light;
+      var root = document.documentElement;
+      Object.keys(vars).forEach(function (k) { root.style.setProperty('--' + k, vars[k]); });
+      root.setAttribute('data-palette', PALETTES[name] ? name : 'clay');
+      $('theme').setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    $('theme').addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      lsSet('nc-theme', next);
+      applyPalette(currentPalette());
+      if (!$('view-colors').hidden) renderPalettes();
+    });
+    applyPalette(currentPalette());
+
+    /* ---------- views ---------- */
+    function showView(view) {
+      if (view !== 'colors') view = 'chronicle';
+      $('view-chronicle').hidden = view !== 'chronicle';
+      $('view-colors').hidden = view !== 'colors';
+      document.querySelectorAll('.nav a, .bottom-nav a').forEach(function (a) {
+        if (a.getAttribute('data-view') === view) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      if (view === 'colors') renderPalettes();
+    }
+    document.querySelectorAll('[data-view]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        showView(a.getAttribute('data-view'));
+        window.scrollTo(0, 0);
+      });
+    });
+
+    /* ---------- dates ---------- */
+    function parseDate(ymd) {
+      var p = ymd.split('-').map(Number);
+      return new Date(p[0], p[1] - 1, p[2]);
+    }
+    function shortDay(ymd) {
+      return parseDate(ymd).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+    function longDay(ymd) {
+      return parseDate(ymd).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    }
+
+    /* ---------- chronicle ---------- */
+    function load() {
+      google.script.run
+        .withSuccessHandler(function (res) {
+          data = res;
+          $('open-doc-top').href = res.docUrl;
+          $('open-doc-top').hidden = false;
+          if (!res.days.length) {
+            $('main-col').textContent = '';
+            var empty = el('div', 'empty');
+            empty.appendChild(el('p', 'heading', 'No days found yet'));
+            empty.appendChild(el('p', 'meta', 'Add a day heading like "Friday, December 11, 2026" to the doc, or add an article with the extension.'));
+            $('main-col').appendChild(empty);
+            return;
+          }
+          var keep = selected && res.days.some(function (d) { return d.date === selected; });
+          selected = keep ? selected : res.days[0].date;
+          renderDays();
+          renderDay();
+        })
+        .withFailureHandler(function (err) {
+          $('load-error').hidden = false;
+          $('load-error').textContent = 'The chronicle could not load: ' + (err && err.message ? err.message : err);
+          $('main-col').textContent = '';
+        })
+        .getChronicle();
+    }
+
+    function dayOf(date) {
+      for (var i = 0; i < data.days.length; i++) if (data.days[i].date === date) return data.days[i];
+      return null;
+    }
+
+    function renderDays() {
+      var wrap = $('days');
+      wrap.textContent = '';
+      data.days.forEach(function (d) {
+        var b = el('button', 'day');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(d.date === selected));
+        b.appendChild(el('span', '', d.date === data.today ? 'Today' : shortDay(d.date)));
+        b.appendChild(el('span', 'sub', d.entries.length + (d.entries.length === 1 ? ' article' : ' articles')));
+        b.addEventListener('click', function () {
+          selected = d.date;
+          renderDays();
+          renderDay();
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function summaryText(e) {
+      if (e.summary) return e.summary;
+      if (!data.summariesOn) return 'Notes are off for this chronicle.';
+      if (status[norm(e.url)] === 'failed') return 'A note could not be written for this article.';
+      return 'Writing a note for this article.';
+    }
+
+    function renderDay() {
+      var d = dayOf(selected);
+      $('day-heading').textContent = d.date === data.today ? 'Today' : longDay(d.date);
+      var col = $('main-col');
+      col.textContent = '';
+
+      // Featured card: count tile, the day's summary, and the one primary action.
+      var feat = el('section', 'card feature');
+      feat.setAttribute('aria-labelledby', 'feat-h');
+      var tile = el('div', 'count-tile');
+      tile.appendChild(el('span', 'num', String(d.entries.length)));
+      tile.appendChild(el('span', 'lbl', d.entries.length === 1 ? 'article' : 'articles'));
+      var body = el('div', 'feature-body');
+      var h = el('h2', 'title-xl', 'Summary of the day');
+      h.id = 'feat-h';
+      body.appendChild(h);
+      var counts = SECTIONS.map(function (s) {
+        var n = d.entries.filter(function (e) { return e.section === s.key; }).length;
+        return n ? s.name.split(' /')[0] + ' ' + n : null;
+      }).filter(Boolean);
+      body.appendChild(el('p', 'meta', [d.label].concat(counts).join(' \u00b7 ')));
+      var sum = el('p', 'day-summary');
+      sum.id = 'day-summary';
+      body.appendChild(sum);
+      var actions = el('div', 'feature-actions');
+      var open = el('a', 'btn btn-primary');
+      open.href = data.docUrl;
+      open.target = '_blank';
+      open.rel = 'noopener';
+      open.appendChild(icon('i-out'));
+      open.appendChild(document.createTextNode('Open the doc'));
+      actions.appendChild(open);
+      body.appendChild(actions);
+      feat.appendChild(tile);
+      feat.appendChild(body);
+      col.appendChild(feat);
+      paintDaySummary(d);
+
+      SECTIONS.forEach(function (s) {
+        var items = d.entries.filter(function (e) { return e.section === s.key; });
+        if (s.key === 'other' && !items.length) return;
+        var card = el('section', 'card');
+        var headId = 'sec-' + s.key;
+        card.setAttribute('aria-labelledby', headId);
+        var head = el('div', 'card-head');
+        var well = el('span', 'well');
+        well.appendChild(icon(s.icon));
+        head.appendChild(well);
+        var t = el('h3', 'title', s.name);
+        t.id = headId;
+        head.appendChild(t);
+        head.appendChild(el('span', 'meta', String(items.length)));
+        card.appendChild(head);
+
+        if (!items.length) {
+          var empty = el('div', 'empty');
+          empty.appendChild(el('p', 'heading', 'Nothing here yet'));
+          empty.appendChild(el('p', 'meta', s.keys ? 'Press ' + s.keys + ' on an article to add one.' : 'Articles without a section show up here.'));
+          card.appendChild(empty);
+        } else {
+          var ul = el('ul', 'rows');
+          items.forEach(function (e, i) {
+            var li = el('li', 'row');
+            var a = el('a', '', e.title);
+            a.href = e.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            var tipId = 'tip-' + s.key + '-' + i;
+            a.setAttribute('aria-describedby', tipId);
+            li.appendChild(a);
+            li.appendChild(el('p', 'meta', [e.source, host(e.url)].filter(Boolean).filter(function (v, k, arr) { return arr.indexOf(v) === k; }).join(' \u00b7 ')));
+            var inline = el('p', 'inline-summary', summaryText(e));
+            inline.setAttribute('data-url', norm(e.url));
+            li.appendChild(inline);
+            var tip = el('div', 'tip');
+            tip.id = tipId;
+            tip.setAttribute('role', 'tooltip');
+            tip.setAttribute('data-url', norm(e.url));
+            fillTip(tip, e);
+            li.appendChild(tip);
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+        col.appendChild(card);
+      });
+
+      queueSummaries(d);
+    }
+
+    function fillTip(tip, e) {
+      tip.textContent = '';
+      tip.appendChild(el('p', '', summaryText(e)));
+      var meta = el('p', 'meta');
+      var dot = el('span', 'dot');
+      var label;
+      if (e.summary && e.basis === 'headline') { dot.className = 'dot warn'; label = 'From the headline only'; }
+      else if (e.summary) { dot.className = 'dot ok'; label = 'From the article'; }
+      else if (status[norm(e.url)] === 'failed') { dot.className = 'dot warn'; label = 'Not available'; }
+      else if (!data.summariesOn) { label = 'Off'; }
+      else { label = 'Writing'; }
+      meta.appendChild(dot);
+      meta.appendChild(document.createTextNode(label));
+      tip.appendChild(meta);
+    }
+
+    function repaintEntry(e) {
+      var key = norm(e.url);
+      document.querySelectorAll('.tip[data-url="' + cssEscape(key) + '"]').forEach(function (tip) { fillTip(tip, e); });
+      document.querySelectorAll('.inline-summary[data-url="' + cssEscape(key) + '"]').forEach(function (p) { p.textContent = summaryText(e); });
+    }
+    function cssEscape(s) { return window.CSS && CSS.escape ? CSS.escape(s) : s.replace(/["\\]/g, '\\$&'); }
+
+    function paintDaySummary(d) {
+      var p = $('day-summary');
+      if (!p || selected !== d.date) return;
+      p.className = 'day-summary';
+      if (!d.entries.length) { p.textContent = 'The summary appears once articles are added.'; p.className += ' muted'; return; }
+      if (d.daySummary) { p.textContent = d.daySummary; return; }
+      if (!data.summariesOn) { p.textContent = 'Summaries are off for this chronicle.'; p.className += ' muted'; return; }
+      if (dayStatus[d.date] === 'failed') { p.textContent = 'The day summary could not be written. Reload to try again.'; p.className += ' muted'; return; }
+      p.textContent = d.daySummaryOld ? d.daySummaryOld + ' (Updating with new articles.)' : 'Writing the summary of the day.';
+      if (!d.daySummaryOld) p.className += ' muted';
+    }
+
+    /* ---------- summaries: a small queue, three at a time ---------- */
+    function queueSummaries(d) {
+      if (!data.summariesOn) return;
+      var todo = d.entries.filter(function (e) { return !e.summary && !status[norm(e.url)]; });
+      var active = 0;
+      function next() {
+        if (selected !== d.date && active === 0) return maybeDaySummary(d);
+        while (active < CONCURRENCY && todo.length) {
+          var e = todo.shift();
+          active++;
+          status[norm(e.url)] = 'busy';
+          run(e);
+        }
+        if (!active && !todo.length) maybeDaySummary(d);
+      }
+      function run(e) {
+        google.script.run
+          .withSuccessHandler(function (r) {
+            e.summary = r.summary; e.basis = r.basis;
+            status[norm(e.url)] = 'done';
+            repaintEntry(e);
+            active--; next();
+          })
+          .withFailureHandler(function () {
+            status[norm(e.url)] = 'failed';
+            repaintEntry(e);
+            active--; next();
+          })
+          .summarizeArticle(d.date, e.url);
+      }
+      next();
+    }
+
+    function maybeDaySummary(d) {
+      var pending = d.entries.some(function (e) { return status[norm(e.url)] === 'busy'; });
+      if (pending || d.daySummary || !d.entries.length || dayStatus[d.date]) return;
+      dayStatus[d.date] = 'busy';
+      google.script.run
+        .withSuccessHandler(function (r) {
+          d.daySummary = r.summary;
+          dayStatus[d.date] = 'done';
+          paintDaySummary(d);
+        })
+        .withFailureHandler(function () {
+          dayStatus[d.date] = 'failed';
+          paintDaySummary(d);
+        })
+        .summarizeDay(d.date);
+    }
+
+    /* ---------- colors view ---------- */
+    function renderPalettes() {
+      var list = $('palette-list');
+      list.textContent = '';
+      var current = currentPalette();
+      Object.keys(PALETTES).forEach(function (key) {
+        var p = PALETTES[key];
+        var t = isDark() ? p.dark : p.light;
+        var card = el('section', 'card pal');
+        card.setAttribute('aria-labelledby', 'pal-' + key);
+        var head = el('div');
+        var h = el('h2', 'title', p.name);
+        h.id = 'pal-' + key;
+        head.appendChild(h);
+        head.appendChild(el('p', 'meta', p.blurb));
+        card.appendChild(head);
+
+        // A small picture of the palette at work.
+        var pv = el('div', 'pal-preview');
+        pv.style.background = t['canvas-image'] && t['canvas-image'] !== 'none' ? t['canvas-image'] : t.canvas;
+        var slab = el('div', 'pv-slab');
+        slab.style.background = t.slab;
+        var tileEl = el('div', 'pv-tile', '12');
+        tileEl.style.background = t.ink; tileEl.style.color = t.highlight;
+        var lines = el('div', 'pv-lines');
+        var l1 = el('div', '', 'Senate passes funding bill');
+        l1.style.color = t.ink; l1.style.fontSize = '0.875rem'; l1.style.fontWeight = '600';
+        var l2 = el('div', '', 'AP \u00b7 National');
+        l2.style.color = t['ink-muted']; l2.style.fontSize = '0.75rem';
+        lines.appendChild(l1); lines.appendChild(l2);
+        slab.appendChild(tileEl); slab.appendChild(lines);
+        var pill = el('span', 'pv-pill', 'Open the doc');
+        pill.style.background = t.accent; pill.style.color = t['on-accent'];
+        pv.appendChild(slab); pv.appendChild(pill);
+        pv.setAttribute('aria-hidden', 'true');
+        card.appendChild(pv);
+
+        var sw = el('ul', 'pal-swatches');
+        [['canvas', 'Paper'], ['slab', 'Slab'], ['ink', 'Ink'], ['highlight', 'Accent'], ['signal-alert', 'Signal']].forEach(function (pair) {
+          var li = el('li');
+          var dot = el('span', 'sw');
+          dot.style.background = t[pair[0]];
+          li.appendChild(dot);
+          li.appendChild(el('span', '', pair[1]));
+          li.appendChild(el('span', 'hex', t[pair[0]].toUpperCase()));
+          sw.appendChild(li);
+        });
+        card.appendChild(sw);
+
+        var use = el('button', key === current ? 'btn btn-primary' : 'btn', key === current ? 'In use' : 'Use ' + p.name);
+        use.type = 'button';
+        use.setAttribute('aria-pressed', String(key === current));
+        use.addEventListener('click', function () {
+          lsSet('nc-palette', key);
+          applyPalette(key);
+          renderPalettes();
+        });
+        card.appendChild(use);
+        list.appendChild(card);
+      });
+    }
+
+    showView(location.hash === '#colors' ? 'colors' : 'chronicle');
+    load();
+  })();
+  </script>
+</body>
+</html>
