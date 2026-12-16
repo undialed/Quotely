@@ -131,8 +131,9 @@ function keycaps(keys) {
   return k;
 }
 
-const PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.17 6.81a2.83 2.83 0 0 0-4-4L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5Z"/><path d="m15 5 4 4"/></svg>';
-const NOTE = 'Click a pencil, then press the new keys.';
+// A fountain-pen nib, tilted to write.
+const PENCIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke-width="1.45" transform="rotate(45 12 12) translate(12 12) scale(1.22) translate(-12 -12.5)"><path d="M12 22 6.6 13.7a1.6 1.6 0 0 1 .2-2L9 9.2V3h6v6.2l2.2 2.5a1.6 1.6 0 0 1 .2 2Z"/><path d="M12 22v-7"/><circle cx="12" cy="13" r="1.4"/></g></svg>';
+const NOTE = 'Click a pen, then press the new keys.';
 
 // Each section's shortcut: the user's own keys if they set some, otherwise Chrome's.
 let chromeKeys = {};
@@ -162,7 +163,7 @@ async function renderShortcuts() {
     li.append(keycaps(keysFor(section)), label);
     list.append(li);
 
-    // The same shortcut in the Change shortcuts panel, with a pencil to set new keys.
+    // The same shortcut in the Change shortcuts panel, with a pen to set new keys.
     const row = document.createElement('li');
     row.dataset.section = section;
     const name = document.createElement('span');

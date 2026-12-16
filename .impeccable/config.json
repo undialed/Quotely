@@ -65,6 +65,11 @@
         ],
         "createdAt": "2026-12-15T18:38:33.897Z",
         "reason": "user requested: glowing ivory Quotely name with hover glow, matching the welcome title (2026-12-15)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-16T06:05:32.041Z"
       }
     ]
   }

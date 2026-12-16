@@ -1,4 +1,4 @@
-// Content script for the user's own Quotely shortcuts (set with the pencils in the popup).
+// Content script for the user's own Quotely shortcuts (set with the pens in the popup).
 // It runs only after the user sets one and allows Quotely to read websites. It looks only at key
 // presses held with Ctrl, Alt/Option or Command, compares them with the saved shortcuts, and
 // reads nothing from the page. A match asks the extension to add the article, like Chrome's

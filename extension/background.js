@@ -64,7 +64,7 @@ async function findPreview(host) {
 chrome.runtime.onInstalled.addListener(() => chrome.storage.local.remove('history').catch(() => {}));
 
 // The user's own shortcuts. Chrome doesn't let an extension change its shortcuts, so when the user
-// sets their own keys with a pencil in the popup, a small content script (keys.js) listens for them
+// sets their own keys with a pen in the popup, a small content script (keys.js) listens for them
 // on web pages. It needs the optional "all sites" permission, the same one Link previews uses.
 // matchOriginAsFallback covers blank frames inside pages, such as the one Google Docs types into.
 const KEY_SCRIPT = { id: 'quotely-keys', js: ['keys.js'], matches: PREVIEW_ORIGINS, allFrames: true, matchOriginAsFallback: true, runAt: 'document_start' };

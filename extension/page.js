@@ -76,11 +76,12 @@ export function showToast(state, message, colors, fontData) {
     style.textContent = `
       .pill { display:inline-flex; align-items:center; gap:10px; max-width:min(560px, calc(100vw - 40px));
         padding:12px 24px; border-radius:999px; background:var(--bg); color:var(--fg);
-        font:400 17px/1.4 "${FONT}", "Instrument Serif", Georgia, serif;
+        font:400 17px/1.4 "${FONT}", "Instrument Serif", Georgia, serif; -webkit-text-stroke-width:0.01em;
         font-variant-numeric:tabular-nums; box-shadow:0 8px 24px rgb(17 17 17 / 0.06);
         transform:translateY(${reduce ? 0 : 8}px); opacity:0;
         transition:transform 220ms cubic-bezier(0.2,0,0,1), opacity 220ms cubic-bezier(0.2,0,0,1); }
       .pill.in { transform:none; opacity:1; }
+      .pill:not(.in) { transition-duration:160ms; }
       .msg { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:opacity 160ms cubic-bezier(0.2,0,0,1); }
       .msg.swap { opacity:0; }
       .dot { flex:none; position:relative; width:7px; height:7px; border-radius:50%; background:var(--dot);
@@ -121,7 +122,7 @@ export function showToast(state, message, colors, fontData) {
   if (state !== 'busy') {
     window.__newsChronicleToastTimer = setTimeout(() => {
       pill.classList.remove('in');
-      window.__newsChronicleToastHide = setTimeout(() => host.remove(), reduce ? 0 : 240);
+      window.__newsChronicleToastHide = setTimeout(() => host.remove(), 180);
     }, state === 'error' ? 6000 : 3200);
   }
 }

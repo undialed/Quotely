@@ -99,7 +99,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .wordmark {
   font-family: var(--font); font-weight: 400; font-size: 1.75rem; line-height: 1; letter-spacing: 0.005em; white-space: nowrap;
   color: #fbf6ee; text-shadow: 0 0 0.02em rgb(255 255 255 / 0.4), 0 0 0.08em rgb(255 255 255 / 0.2), 0 0 0.35em rgb(255 245 230 / 0.35), 0 0 0.8em rgb(255 240 225 / 0);
-  transition: text-shadow 450ms var(--ease);
+  transition: text-shadow 250ms var(--ease);
 }
 /* Under the pointer the name lights up, like the welcome title. */
 .wordmark:hover {
@@ -109,9 +109,24 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .icon-btn {
   display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--on-canvas); cursor: pointer;
-  transition: background-color 200ms var(--ease), scale 100ms var(--ease);
+  transition: scale 100ms var(--ease);
 }
-.icon-btn:hover { background: color-mix(in srgb, var(--on-canvas) 16%, transparent); }
+/* The header controls glow like the name: a faint bloom at rest that lights up under the pointer.
+   Same layers as the wordmark's text-shadow, as drop-shadows so they follow each icon's own shape. */
+.icon-btn svg, .ts-knob, .ts-hint {
+  filter: drop-shadow(0 0 0.5px rgb(255 255 255 / 0.4)) drop-shadow(0 0 2px rgb(255 255 255 / 0.2))
+    drop-shadow(0 0 8px rgb(255 245 230 / 0.35)) drop-shadow(0 0 18px rgb(255 240 225 / 0));
+  transition: filter 250ms var(--ease);
+}
+/* The switch shows no glow until the pointer is on it. */
+.ts-knob, .ts-hint {
+  filter: drop-shadow(0 0 0.5px rgb(255 255 255 / 0)) drop-shadow(0 0 2px rgb(255 255 255 / 0))
+    drop-shadow(0 0 5px rgb(255 250 240 / 0)) drop-shadow(0 0 12px rgb(255 240 225 / 0));
+}
+.icon-btn:hover svg, .theme-switch:hover .ts-knob, .theme-switch:hover .ts-hint {
+  filter: drop-shadow(0 0 0.5px rgb(255 255 255 / 0.8)) drop-shadow(0 0 2px rgb(255 255 255 / 0.6))
+    drop-shadow(0 0 5px rgb(255 250 240 / 0.45)) drop-shadow(0 0 12px rgb(255 240 225 / 0.35));
+}
 .icon-btn:focus-visible { outline-color: var(--on-canvas); }
 .icon-btn:active { scale: 0.97; }
 /* Spring with no overshoot (Apple's default, damping 1.0, response ~0.35s) as a CSS curve. */
@@ -127,13 +142,19 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .ts-track {
   position: relative; display: block; width: 52px; height: 30px; border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--on-canvas) 18%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-canvas) 10%, transparent);
-  transition: background-color 200ms var(--ease);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-canvas) 10%, transparent),
+    0 0 0.5px rgb(255 255 255 / 0), 0 0 2px rgb(255 255 255 / 0), 0 0 6px rgb(255 250 240 / 0), 0 0 13px rgb(255 240 225 / 0);
+  transition: background-color 200ms var(--ease), box-shadow 250ms var(--ease);
+}
+/* The pill's glow sits outside its edge (a box-shadow is never drawn under the box), so the track stays see-through. */
+.theme-switch:hover .ts-track {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-canvas) 10%, transparent),
+    0 0 0.5px rgb(255 255 255 / 0.7), 0 0 2px rgb(255 255 255 / 0.42), 0 0 6px rgb(255 250 240 / 0.3), 0 0 13px rgb(255 240 225 / 0.22);
 }
 .theme-switch:hover .ts-track { background: color-mix(in srgb, var(--on-canvas) 26%, transparent); }
 :root[data-theme='dark'] .ts-track { background: color-mix(in srgb, var(--on-canvas) 24%, transparent); }
 :root[data-theme='dark'] .theme-switch:hover .ts-track { background: color-mix(in srgb, var(--on-canvas) 32%, transparent); }
-.ts-hint { position: absolute; top: 8px; width: 14px; height: 14px; opacity: 0.7; transition: opacity 200ms var(--ease); }
+.ts-hint { position: absolute; top: 8px; width: 14px; height: 14px; opacity: 0.7; transition: opacity 200ms var(--ease), filter 250ms var(--ease); }
 .ts-hint-moon { right: 8px; }
 .ts-hint-sun { left: 8px; opacity: 0; }
 :root[data-theme='dark'] .ts-hint-moon { opacity: 0; }
@@ -143,7 +164,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: var(--radius-pill);
   background: var(--on-canvas); color: var(--canvas);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 3px 8px rgb(0 0 0 / 0.14);
-  transition: left 420ms var(--spring), width 420ms var(--spring);
+  transition: left 420ms var(--spring), width 420ms var(--spring), filter 250ms var(--ease);
 }
 :root[data-theme='dark'] .ts-knob { left: calc(100% - 3px - 24px); }
 .theme-switch:active .ts-knob { width: 30px; }
@@ -294,8 +315,9 @@ main > .wide { margin-top: 0; }
   display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
   padding: 8px 12px 8px 14px; min-height: 44px; border: 0; border-radius: var(--radius-md);
   background: var(--slab-sunken); color: var(--ink); font: 400 0.9375rem var(--font); font-size-adjust: var(--font-adjust); cursor: pointer;
-  transition: background-color 200ms var(--ease);
+  transition: background-color 200ms var(--ease), scale 100ms var(--ease);
 }
+.tile:active { scale: 0.97; }
 .tile:hover { background: var(--slab-deep); }
 .tile[aria-checked='true'] { background: var(--ink); color: var(--on-ink); }
 .swatches { display: flex; gap: 4px; }
@@ -332,8 +354,9 @@ main > .wide { margin-top: 0; }
 .switch-row .title { margin: 0; }
 .switch {
   flex: none; position: relative; width: 44px; height: 26px; padding: 0; border: 0; border-radius: var(--radius-pill);
-  background: rgb(31 43 69 / 0.2); cursor: pointer; transition: background-color 200ms var(--ease);
+  background: rgb(31 43 69 / 0.2); cursor: pointer; transition: background-color 200ms var(--ease), scale 100ms var(--ease);
 }
+.switch:active { scale: 0.97; }
 .switch:hover { background: rgb(31 43 69 / 0.28); }
 .switch .knob {
   position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
@@ -354,7 +377,10 @@ kbd {
 
 /* Shortcut panel: glides down from under the keycaps when "Change shortcuts" is pressed. While it is
    open the demo video folds away, so the popup stays inside Chrome's 600px limit. */
-.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--ease), opacity 260ms var(--ease); }
+.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 360ms var(--ease), opacity 300ms var(--ease) 60ms; }
+/* Folding away, the words go first and fast; opening, they follow the height in. */
+.demo-fold.folded, .key-panel { transition: grid-template-rows 360ms var(--ease), opacity 200ms var(--ease); }
+.key-panel.open { transition: grid-template-rows 360ms var(--ease), opacity 300ms var(--ease) 60ms; }
 .fold > .fold-inner { min-height: 0; overflow: hidden; }
 .demo-fold.folded { grid-template-rows: 0fr; opacity: 0; }
 .key-panel { grid-template-rows: 0fr; opacity: 0; }
@@ -372,8 +398,9 @@ kbd {
 .pencil {
   flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 4px; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--ink-muted); cursor: pointer;
-  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), scale 100ms var(--ease);
 }
+.pencil:active { scale: 0.97; }
 .pencil:hover { background: rgb(255 255 255 / 0.45); color: var(--ink); }
 :root[data-theme='dark'] .pencil:hover { background: rgb(255 255 255 / 0.1); }
 .pencil svg { width: 17px; height: 17px; }
@@ -395,6 +422,10 @@ kbd {
 /* Mac "Reduce transparency": the glass cards turn solid paper. */
 .demo-wrap { position: relative; max-width: 312px; margin: 0 auto; }
 #replay-tour { margin-top: 12px; }
+
+/* Instrument Serif comes in one weight. A hairline outline in the text's own color, drawn around the
+   letters, thickens every stroke by about 1% of the type size, so small text doesn't look spindly. */
+*, *::before, *::after { -webkit-text-stroke-width: 0.01em; }
 
 @media (prefers-reduced-transparency: reduce) {
   .card.glass, :root[data-theme='dark'] .card.glass {
@@ -419,8 +450,14 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  .btn:active, .icon-btn:active { scale: 1; }
+  /* Nothing slides or grows, but things still fade instead of popping in and out. */
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, visibility, background-color, color, border-color, text-shadow !important;
+    transition-duration: 200ms !important; transition-delay: 0s !important;
+  }
+  .key-panel .fold-inner > div { transform: none; }
+  .btn:active, .icon-btn:active, .mini-btn:active, .tile:active, .pencil:active, .switch:active { scale: 1; }
   .theme-switch:active .ts-knob { width: 24px; }
   :root[data-theme='dark'] .theme-switch:active .ts-knob { left: calc(100% - 3px - 24px); }
   .icon-btn:hover .sliders .s1 { d: path('M4 21V14M4 10V3M1 14H7'); }

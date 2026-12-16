@@ -4,6 +4,7 @@
 // doc), not a recording, so it stays sharp at any size. The same browser then shows where Quotely
 // lives and how to pin it. Esc or Skip ends it at any point; the
 // background script then takes the person back to their window and lights up Quotely's icon.
+import { startCursor } from './cursor.js';
 import { SECTIONS, comboFromChrome, comboKeys } from './keys-shared.js';
 
 const $ = (id) => document.getElementById(id);
@@ -319,7 +320,7 @@ function setSide(next) {
   out.finished.then(() => {
     if (t === arrowSeq) {
       apply();
-      if (next !== 'side') arrow.animate([{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], { duration: 420, delay: 160, easing: SPRING, fill: 'backwards' });
+      if (next !== 'side') arrow.animate([{ opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1 }], { duration: 420, delay: 160, easing: SPRING, fill: 'backwards' });
     }
     out.cancel();
   }).catch(() => {});
@@ -484,12 +485,13 @@ function buildTitle() {
 
 // Get started: the glass melts away while the demo behind it settles forward into place, and the
 // first step comes in as it lands.
-let ready = false, starting = false;
+let ready = false, starting = false, stopCursor = () => {};
 async function start() {
   if (!ready || starting || ending) return;
   starting = true;
   const glass = $('glass');
   glass.classList.add('leaving');
+  stopCursor();
   document.body.classList.add('staged');
   await wait(reducedMotion() ? 120 : 360);
   goTo(0, 1);
@@ -539,7 +541,10 @@ $('back').addEventListener('click', () => go(-1));
 (async function init() {
   // The title starts arriving straight away; the rest loads while it does.
   const glass = $('glass');
-  glass.style.setProperty('--after-hello', buildTitle() + 'ms');
+  const afterHello = buildTitle();
+  glass.style.setProperty('--after-hello', afterHello + 'ms');
+  // The sunset tilts with the pointer and the letters part for it; both settle back on Get started.
+  stopCursor = startCursor({ letters: [...glass.querySelectorAll('.tl')], reduced: reducedMotion() });
   glass.focus({ preventScroll: true });
   requestAnimationFrame(() => glass.classList.add('in'));
 

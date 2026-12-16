@@ -39,7 +39,7 @@ Press the shortcut **on the article's tab**, not in the chronicle doc. The exten
 <details>
 <summary><b>Changing the shortcuts</b></summary>
 
-Each student can pick their own keys in the extension: click its icon, press **Change shortcuts**, click the pencil next to a section and press the new keys (Esc cancels; Delete goes back to Chrome's keys). Chrome doesn't let extensions change their own shortcuts, so Quotely listens for these keys itself with a small script on web pages (`extension/keys.js`). That needs the same optional permission as Link previews, which Chrome asks for the first time; it doesn't work on Chrome's own pages or PDFs. Keys can also be changed at `chrome://extensions/shortcuts`.
+Each student can pick their own keys in the extension: click its icon, press **Change shortcuts**, click the pen next to a section and press the new keys (Esc cancels; Delete goes back to Chrome's keys). Chrome doesn't let extensions change their own shortcuts, so Quotely listens for these keys itself with a small script on web pages (`extension/keys.js`). That needs the same optional permission as Link previews, which Chrome asks for the first time; it doesn't work on Chrome's own pages or PDFs. Keys can also be changed at `chrome://extensions/shortcuts`.
 
 </details>
 
